@@ -43,7 +43,7 @@ export default function ContactInfo() {
     },
     {
       platform: 'GitHub',
-      value: 'hammoudFerwana',
+      value: 'ferwanadev',
       href: siteMetadata.social.github,
       external: true,
       icon: (
