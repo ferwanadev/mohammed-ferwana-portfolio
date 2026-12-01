@@ -173,7 +173,7 @@ export default function HeroSection() {
                 {metrics.integrationTests} tests passing on Sawn, run {formattedTestRunDate}
               </span>
               <Image
-                src={`https://github.com/hammoudFerwana/mohammed-ferwana-portfolio/actions/workflows/ci.yml/badge.svg?branch=${metrics.ciBadgeBranch}`}
+                src={`https://github.com/ferwanadev/mohammed-ferwana-portfolio/actions/workflows/ci.yml/badge.svg?branch=${metrics.ciBadgeBranch}`}
                 alt="Portfolio CI: lint, test and build"
                 width={106}
                 height={20}
