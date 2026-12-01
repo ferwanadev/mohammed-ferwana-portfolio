@@ -182,7 +182,7 @@ const resumeHtml = `<!DOCTYPE html>
       <span class="sep">•</span>
       <span><a href="https://www.linkedin.com/in/mohammed-ferwana/">linkedin.com/in/mohammed-ferwana</a></span>
       <span class="sep">•</span>
-      <span><a href="https://github.com/hammoudFerwana">github.com/hammoudFerwana</a></span>
+      <span><a href="https://github.com/ferwanadev">github.com/ferwanadev</a></span>
     </div>
   </div>
 
