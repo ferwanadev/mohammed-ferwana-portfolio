@@ -99,7 +99,7 @@ export const commandGroups = [
         label: 'GitHub Profile',
         shortcut: 'G',
         action: 'external',
-        target: 'https://github.com/hammoudFerwana',
+        target: 'https://github.com/ferwanadev',
         icon: 'GithubLogo',
         keywords: ['code', 'repositories', 'open source', 'git'],
       },
