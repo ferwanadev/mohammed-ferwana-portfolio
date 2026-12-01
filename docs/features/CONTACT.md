@@ -31,7 +31,7 @@ Provide a professional, accessible way for recruiters, clients, and collaborator
 │  │  Subject              │  │  ferwana         │   │
 │  │  [________________]   │  │                  │   │
 │  │                       │  │  💻 GitHub       │   │
-│  │  Message              │  │  hammoudFerwana  │   │
+│  │  Message              │  │  ferwanadev  │   │
 │  │  [________________]   │  │                  │   │
 │  │  [________________]   │  │                  │   │
 │  │  [________________]   │  │                  │   │
@@ -102,7 +102,7 @@ const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
 |----------|-----|------|
 | Email | mailto:mohammedferwana2@gmail.com | Envelope |
 | LinkedIn | https://www.linkedin.com/in/mohammed-ferwana/ | LinkedIn logo |
-| GitHub | https://github.com/hammoudFerwana | GitHub logo |
+| GitHub | https://github.com/ferwanadev | GitHub logo |
 
 - External links open in new tab with `rel="noopener noreferrer"`
 - Hover: subtle background + accent border
