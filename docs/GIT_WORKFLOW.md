@@ -3,7 +3,7 @@
 This guide documents the Gitflow strategy used in this repository.
 
 ## Remote Repository
-- **Remote URL**: `https://github.com/hammoudFerwana/mohammed-ferwana-portfolio.git`
+- **Remote URL**: `https://github.com/ferwanadev/mohammed-ferwana-portfolio.git`
 - **Main Branch**: `main`
 - **Development Branch**: `develop`
 
