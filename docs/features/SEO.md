@@ -90,7 +90,7 @@ const siteMetadata = {
   "email": "mohammedferwana2@gmail.com",
   "sameAs": [
     "https://www.linkedin.com/in/mohammed-ferwana/",
-    "https://github.com/hammoudFerwana"
+    "https://github.com/ferwanadev"
   ],
   "alumniOf": {
     "@type": "CollegeOrUniversity",
