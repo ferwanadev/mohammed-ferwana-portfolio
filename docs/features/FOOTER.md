@@ -42,7 +42,7 @@ Same as primary navigation:
 Home, Projects, About, Experience, Contact, Engineering Lab
 
 ### Social Links
-- GitHub: https://github.com/hammoudFerwana
+- GitHub: https://github.com/ferwanadev
 - LinkedIn: https://www.linkedin.com/in/mohammed-ferwana/
 - Email: mohammedferwana2@gmail.com
 
