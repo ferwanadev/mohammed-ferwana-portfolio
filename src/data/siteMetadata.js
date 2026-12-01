@@ -12,7 +12,7 @@ export const siteMetadata = {
   location: 'Gaza, Palestine',
   social: {
     linkedin: 'https://www.linkedin.com/in/mohammed-ferwana/',
-    github: 'https://github.com/hammoudFerwana',
+    github: 'https://github.com/ferwanadev',
   },
   ogImage: '/opengraph-image',
   formspreeKey: process.env.NEXT_PUBLIC_FORMSPREE_KEY || 'myewyldg',
