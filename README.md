@@ -78,7 +78,7 @@ All content lives in `src/data/`. Adding a project means adding one entry to `sr
 ## Run locally
 
 ```bash
-git clone https://github.com/hammoudFerwana/mohammed-ferwana-portfolio.git
+git clone https://github.com/ferwanadev/mohammed-ferwana-portfolio.git
 cd mohammed-ferwana-portfolio
 npm install
 npm run dev        # http://localhost:3000
@@ -106,4 +106,4 @@ Optional `.env.local` values:
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/mohammed-ferwana) · [GitHub](https://github.com/hammoudFerwana) · mohammedferwana2@gmail.com
+[LinkedIn](https://www.linkedin.com/in/mohammed-ferwana) · [GitHub](https://github.com/ferwanadev) · mohammedferwana2@gmail.com
