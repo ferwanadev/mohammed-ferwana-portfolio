@@ -7,6 +7,7 @@ import AboutTechStack from '@/components/about/AboutTechStack';
 import AboutCTA from '@/components/about/AboutCTA';
 
 export const metadata = {
+  alternates: { canonical: '/about' },
   title: 'About Mohammed Ferwana | Backend Engineer',
   description:
     'Engineering journey, philosophy, verified milestones, and technical capabilities of Mohammed Ferwana, Backend Engineer.',

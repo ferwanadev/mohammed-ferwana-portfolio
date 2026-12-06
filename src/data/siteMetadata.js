@@ -1,18 +1,26 @@
+// Single source of truth for the canonical origin. It does not read Vercel
+// environment variables, so the canonical URL, sitemap and structured data
+// always agree. When a custom domain is bought, change this one line.
+export const SITE_URL = 'https://ferwanadev.vercel.app';
+
 export const siteMetadata = {
   name: 'Mohammed Ferwana',
+  alternateName: 'محمد فروانة',
+  handle: 'ferwanadev',
   title: 'Backend Engineer',
   tagline: 'Backend engineer. Node.js, Express, MongoDB.',
   description: 'Backend engineer in Gaza building multi-tenant REST APIs with guarded state machines, tenant isolation and tested business rules.',
-  siteUrl:
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : 'http://localhost:3000'),
+  siteUrl: SITE_URL,
   email: 'mohammedferwana2@gmail.com',
   location: 'Gaza, Palestine',
   social: {
     linkedin: 'https://www.linkedin.com/in/mohammed-ferwana/',
     github: 'https://github.com/ferwanadev',
+    // The four keys below feed structured data only. No component renders them.
+    instagram: 'https://www.instagram.com/ferwanadev/',
+    khamsat: 'https://khamsat.com/user/ferwanadev',
+    mostaql: 'https://mostaql.com/u/ferwanadev',
+    baaeed: 'https://baaeed.com/u/ferwanadev',
   },
   ogImage: '/opengraph-image',
   formspreeKey: process.env.NEXT_PUBLIC_FORMSPREE_KEY || 'myewyldg',
