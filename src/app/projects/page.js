@@ -6,6 +6,7 @@ import ResumeRequestButton from '@/components/shared/ResumeRequestButton';
 import { projects } from '@/data/projects';
 
 export const metadata = {
+  alternates: { canonical: '/projects' },
   title: 'Projects & System Architecture',
   description: 'Backend engineering projects and case studies by Mohammed Ferwana.',
 };

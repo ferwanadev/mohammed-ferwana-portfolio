@@ -5,6 +5,7 @@ import ContactForm from '@/components/contact/ContactForm';
 import ContactInfo from '@/components/contact/ContactInfo';
 
 export const metadata = {
+  alternates: { canonical: '/contact' },
   title: 'Contact & Collaboration',
   description:
     'Get in touch with Mohammed Ferwana for backend engineering roles or technical collaboration.',

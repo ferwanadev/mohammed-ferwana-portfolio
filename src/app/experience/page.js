@@ -8,6 +8,7 @@ import { experiences, education } from '@/data/experience';
 import { certificates } from '@/data/certificates';
 
 export const metadata = {
+  alternates: { canonical: '/experience' },
   title: 'Engineering Experience & Background',
   description: 'Experience, training and education of Mohammed Ferwana, Backend Engineer.',
 };
