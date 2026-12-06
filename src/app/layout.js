@@ -24,15 +24,20 @@ const metadataBaseUrl = (() => {
   }
 })();
 
+// The handle sits in the home title so a search for "ferwanadev" matches it.
+const homeTitle = `${siteMetadata.name} (${siteMetadata.handle}) | ${siteMetadata.title}`;
+
 export const metadata = {
   metadataBase: metadataBaseUrl,
   title: {
-    default: `${siteMetadata.name} | ${siteMetadata.title}`,
+    default: homeTitle,
     template: `%s | ${siteMetadata.name}`,
   },
   description: siteMetadata.description,
   keywords: [
     'Mohammed Ferwana',
+    siteMetadata.handle,
+    siteMetadata.alternateName,
     'Backend Engineer',
     'Software Engineer',
     'Node.js',
@@ -49,7 +54,7 @@ export const metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteMetadata.siteUrl,
-    title: `${siteMetadata.name} | ${siteMetadata.title}`,
+    title: homeTitle,
     description: siteMetadata.description,
     siteName: siteMetadata.name,
     images: [
@@ -63,7 +68,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteMetadata.name} | ${siteMetadata.title}`,
+    title: homeTitle,
     description: siteMetadata.description,
     images: [siteMetadata.ogImage],
   },
