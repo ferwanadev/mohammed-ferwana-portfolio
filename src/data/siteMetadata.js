@@ -18,11 +18,14 @@ export const siteMetadata = {
   social: {
     linkedin: 'https://www.linkedin.com/in/mohammed-ferwana/',
     github: 'https://github.com/ferwanadev',
-    // The four keys below feed structured data only. No component renders them.
+    // The keys below feed structured data only. No component renders them.
     instagram: 'https://www.instagram.com/ferwanadev/',
     khamsat: 'https://khamsat.com/user/ferwanadev',
     mostaql: 'https://mostaql.com/u/ferwanadev',
     baaeed: 'https://baaeed.com/u/ferwanadev',
+    devto: 'https://dev.to/ferwanadev',
+    hashnode: 'https://hashnode.com/@ferwanadev',
+    stackoverflow: 'https://stackoverflow.com/users/28443669/mohammed-ferwana',
   },
   ogImage: '/opengraph-image',
   formspreeKey: process.env.NEXT_PUBLIC_FORMSPREE_KEY || 'myewyldg',
