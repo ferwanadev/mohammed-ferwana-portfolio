@@ -6,6 +6,8 @@ export const SITE_URL = 'https://ferwanadev.vercel.app';
 export const siteMetadata = {
   name: 'Mohammed Ferwana',
   alternateName: 'محمد فروانة',
+  // Other spellings of the name, used only in structured data and keywords.
+  nameVariants: ['Muhammad Ferwana'],
   handle: 'ferwanadev',
   title: 'Backend Engineer',
   tagline: 'Backend engineer. Node.js, Express, MongoDB.',

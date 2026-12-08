@@ -18,7 +18,11 @@ export function buildHomeStructuredData() {
         '@type': 'Person',
         '@id': personId,
         name: siteMetadata.name,
-        alternateName: [siteMetadata.handle, siteMetadata.alternateName],
+        alternateName: [
+          siteMetadata.handle,
+          siteMetadata.alternateName,
+          ...siteMetadata.nameVariants,
+        ],
         url: siteMetadata.siteUrl,
         jobTitle: siteMetadata.title,
         description: siteMetadata.description,
