@@ -39,6 +39,9 @@ export function buildHomeStructuredData() {
           social.khamsat,
           social.mostaql,
           social.baaeed,
+          social.devto,
+          social.hashnode,
+          social.stackoverflow,
         ],
       },
       {
