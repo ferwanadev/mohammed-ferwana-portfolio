@@ -38,6 +38,8 @@ export const metadata = {
     'Mohammed Ferwana',
     siteMetadata.handle,
     siteMetadata.alternateName,
+    ...siteMetadata.nameVariants,
+    'Mohammed Ferwana backend developer',
     'Backend Engineer',
     'Software Engineer',
     'Node.js',
