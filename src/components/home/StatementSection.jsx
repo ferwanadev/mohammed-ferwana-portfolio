@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export default function StatementSection() {
   return (
     <section className="py-16 lg:py-24 border-t border-line">
@@ -24,6 +26,13 @@ export default function StatementSection() {
             </span>
             , and I prove them with tests.
           </p>
+
+          <Link
+            href="/about"
+            className="inline-block mt-8 font-mono text-[12px] uppercase tracking-[0.08em] text-ink underline underline-offset-4"
+          >
+            About Mohammed Ferwana
+          </Link>
         </div>
       </div>
     </section>
