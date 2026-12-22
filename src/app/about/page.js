@@ -5,6 +5,7 @@ import AboutStory from '@/components/about/AboutStory';
 import AboutPhilosophy from '@/components/about/AboutPhilosophy';
 import AboutTechStack from '@/components/about/AboutTechStack';
 import AboutCTA from '@/components/about/AboutCTA';
+import { buildProfileStructuredData, serializeJsonLd } from '@/lib/structuredData';
 
 export const metadata = {
   alternates: { canonical: '/about' },
@@ -22,6 +23,10 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className="pt-32 pb-24 max-w-5xl mx-auto px-5 sm:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildProfileStructuredData()) }}
+      />
       {/* ── Back Navigation ── */}
       <RevealOnScroll>
         <Link
