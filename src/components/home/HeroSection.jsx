@@ -107,6 +107,10 @@ export default function HeroSection() {
               />
             </div>
 
+            <p lang="ar" dir="rtl" className="mt-3 text-left text-[15px] text-ink-muted">
+              محمد فروانة، مطور باك إند من غزة
+            </p>
+
             <p className="mt-7 text-[clamp(17px,1.4vw,19px)] leading-[1.6] text-ink max-w-[42ch]">
               I build the server side of web and mobile products: the data, the logins, the permissions and the business rules that keep them correct.
             </p>

@@ -18,6 +18,9 @@ export default function AboutHero() {
                 <p className="text-lg sm:text-xl font-mono text-accent">
                   {hero.role}
                 </p>
+                <p lang="ar" dir="rtl" className="text-base sm:text-lg text-text-muted text-left">
+                  محمد فروانة، مطور باك إند من غزة
+                </p>
               </div>
 
               <p className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-3xl">

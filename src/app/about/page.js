@@ -8,13 +8,13 @@ import AboutCTA from '@/components/about/AboutCTA';
 
 export const metadata = {
   alternates: { canonical: '/about' },
-  title: 'About Mohammed Ferwana | Backend Engineer',
+  title: 'About Mohammed Ferwana (محمد فروانة) | Backend Engineer',
   description:
-    'Engineering journey, philosophy, verified milestones, and technical capabilities of Mohammed Ferwana, Backend Engineer.',
+    'Mohammed Ferwana (محمد فروانة) is a backend engineer in Gaza. Engineering journey, philosophy, verified milestones, and technical capabilities.',
   openGraph: {
-    title: 'About Mohammed Ferwana | Backend Engineer',
+    title: 'About Mohammed Ferwana (محمد فروانة) | Backend Engineer',
     description:
-      'Engineering journey, philosophy, verified milestones, and technical capabilities of Mohammed Ferwana, Backend Engineer.',
+      'Mohammed Ferwana (محمد فروانة) is a backend engineer in Gaza. Engineering journey, philosophy, verified milestones, and technical capabilities.',
     type: 'profile',
   },
 };
