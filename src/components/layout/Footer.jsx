@@ -4,6 +4,18 @@ import Link from 'next/link';
 import { navigation } from '@/data/navigation';
 import { siteMetadata } from '@/data/siteMetadata';
 
+// Public profiles of the same person. Each link points back to this site's
+// owner, which helps search engines treat them as one identity.
+const profileLinks = [
+  { label: 'Instagram', href: siteMetadata.social.instagram },
+  { label: 'Khamsat', href: siteMetadata.social.khamsat },
+  { label: 'Mostaql', href: siteMetadata.social.mostaql },
+  { label: 'Baaeed', href: siteMetadata.social.baaeed },
+  { label: 'dev.to', href: siteMetadata.social.devto },
+  { label: 'Hashnode', href: siteMetadata.social.hashnode },
+  { label: 'Stack Overflow', href: siteMetadata.social.stackoverflow },
+];
+
 export default function Footer() {
   const allNavLinks = [...navigation.main, ...navigation.secondary];
 
@@ -73,6 +85,19 @@ export default function Footer() {
                   <span className="text-xs text-text-muted">↗</span>
                 </a>
               </li>
+              {profileLinks.map((profile) => (
+                <li key={profile.label}>
+                  <a
+                    href={profile.href}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="text-text-secondary hover:text-accent transition-colors inline-flex items-center gap-1.5 break-all"
+                  >
+                    {profile.label}
+                    <span className="text-xs text-text-muted">↗</span>
+                  </a>
+                </li>
+              ))}
               <li>
                 <a
                   href={`mailto:${siteMetadata.email}`}

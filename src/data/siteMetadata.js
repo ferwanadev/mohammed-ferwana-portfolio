@@ -18,7 +18,7 @@ export const siteMetadata = {
   social: {
     linkedin: 'https://www.linkedin.com/in/mohammed-ferwana/',
     github: 'https://github.com/ferwanadev',
-    // The keys below feed structured data only. No component renders them.
+    // The keys below feed structured data and the footer profile links.
     instagram: 'https://www.instagram.com/ferwanadev/',
     khamsat: 'https://khamsat.com/user/ferwanadev',
     mostaql: 'https://mostaql.com/u/ferwanadev',
