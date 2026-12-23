@@ -14,7 +14,7 @@ export const aboutData = {
     summary:
       "I'm a backend engineer from Gaza. I build the server side of web and mobile apps with Node.js, Express and MongoDB, and I write tests for the rules that keep the data correct.",
     highlights: [
-      { label: 'Role', value: 'Co-founder & Backend Engineer, Sawn' },
+      { label: 'Role', value: 'Backend Engineer, SAIOS Technology · Co-founder, Sawn' },
       { label: 'Education', value: 'B.Sc. Computer Systems Engineering (Al-Azhar)' },
       { label: 'Core Focus', value: 'REST APIs, State Machines, Data Modeling' },
       { label: 'Location', value: 'Gaza, Palestine' },
@@ -25,20 +25,20 @@ export const aboutData = {
     title: 'My story',
     chapters: [
       {
-        label: '2022 · Foundations',
-        text: 'I started Computer Systems Engineering at Al-Azhar University in 2022. Courses in data structures, operating systems, databases and networks pulled me toward the server side.',
+        label: '2022 · SAIOS Technology',
+        text: 'I started as a backend engineer at SAIOS Technology in 2022, the year I began Computer Systems Engineering at Al-Azhar University. I was responsible for the whole backend of SAIOS Academy, a live Arabic learning platform.',
       },
       {
         label: '2026 · TeamLine at TAQAT',
-        text: 'In the TAQAT CodeMap 2026 program I was backend developer and team leader for TeamLine. I built the REST API, workspace roles and real-time task updates.',
+        text: 'At TAQAT I was team leader and the only backend developer of TeamLine. I built the REST API, workspace roles and real-time task updates.',
       },
       {
         label: '2026 · Sawn',
         text: `Sawn started in the Startup MVP Bootcamp, where our team placed 4th. I am a co-founder and the only backend engineer: I built the claim lifecycle, tenant isolation and a suite of ${metrics.integrationTests} passing tests (run ${formattedTestRunDate}).`,
       },
       {
-        label: '2027 · Next',
-        text: 'I graduate in 2027. I want to keep building backends where the data has to stay correct.',
+        label: 'Next',
+        text: 'I want to keep building backends where the data has to stay correct.',
       },
     ],
   },
