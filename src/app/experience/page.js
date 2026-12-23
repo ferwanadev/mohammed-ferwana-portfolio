@@ -10,7 +10,7 @@ import { certificates } from '@/data/certificates';
 export const metadata = {
   alternates: { canonical: '/experience' },
   title: 'Engineering Experience & Background',
-  description: 'Experience, training and education of Mohammed Ferwana, Backend Engineer.',
+  description: 'Experience and education of Mohammed Ferwana, Backend Engineer.',
 };
 
 export default function ExperiencePage() {
@@ -44,7 +44,7 @@ export default function ExperiencePage() {
         <SectionHeading
           as="h1"
           title="Experience & Education"
-          description="Work, training and education, newest first."
+          description="Work and education."
         />
       </RevealOnScroll>
 

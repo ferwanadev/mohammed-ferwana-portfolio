@@ -189,7 +189,7 @@ const resumeHtml = `<!DOCTYPE html>
   <section>
     <h2>SUMMARY</h2>
     <p class="summary-text">
-      Backend Engineer working in Node.js, Express and MongoDB. Co-founder and sole backend engineer on Sawn, a multi-tenant motor-insurance claims platform: a 10-state claim lifecycle with atomic transitions, tenant isolation from the JWT, per-tenant claim numbering, and 1248 passing tests. Computer Systems Engineering student at Al-Azhar University (CGPA 93.3).
+      Backend Engineer working with Node.js, Express and MongoDB. At SAIOS Technology since 2022, responsible for the whole backend of SAIOS Academy. Co-founder, team lead and only backend engineer of Sawn, a multi-tenant motor-insurance claims platform: a 10-state claim lifecycle with atomic transitions, tenant isolation from the JWT, per-tenant claim numbering, and 1248 passing tests.
     </p>
   </section>
 
@@ -199,10 +199,26 @@ const resumeHtml = `<!DOCTYPE html>
     <div class="item">
       <div class="item-header">
         <div>
-          <span class="item-title">Sawn</span>
-          <span class="item-subtitle"> — Co-founder &amp; Backend Engineer</span>
+          <span class="item-title">SAIOS Technology</span>
+          <span class="item-subtitle"> — Backend Engineer</span>
         </div>
-        <div class="item-meta">Aug 2026 – Present</div>
+        <div class="item-meta">Aug 2022 – Present</div>
+      </div>
+      <ul class="bullets">
+        <li>Responsible for the whole backend of <a href="https://academy.saios.space" style="color:inherit;text-decoration:none;">SAIOS Academy</a>, a live Arabic learning platform.</li>
+        <li>Built authentication and two-level authorization: user role and resource ownership.</li>
+        <li>Team lead on other company projects.</li>
+      </ul>
+      <div class="item-stack"><strong>Stack:</strong> Node.js, Express.js, MongoDB</div>
+    </div>
+
+    <div class="item">
+      <div class="item-header">
+        <div>
+          <span class="item-title">Sawn</span>
+          <span class="item-subtitle"> — Co-founder, Team Lead &amp; Backend Engineer</span>
+        </div>
+        <div class="item-meta">Jun 2026 – Present</div>
       </div>
       <div class="item-sub">Multi-tenant B2B SaaS for motor-insurance claims. Team of four: 2 frontend, 1 mobile, 1 backend. API live on Render with MongoDB Atlas. Code: <a href="https://github.com/InsurFlow-Team/insurflow-backend" style="color:inherit;text-decoration:none;">github.com/InsurFlow-Team/insurflow-backend</a></div>
       <ul class="bullets">
@@ -218,79 +234,34 @@ const resumeHtml = `<!DOCTYPE html>
     <div class="item">
       <div class="item-header">
         <div>
-          <span class="item-title">Startup MVP Bootcamp, Masar x Sanabel</span>
-          <span class="item-subtitle"> — Team Lead &amp; Backend Engineer</span>
+          <span class="item-title">TAQAT</span>
+          <span class="item-subtitle"> — Software Engineer Intern, TeamLine</span>
         </div>
-        <div class="item-meta">Aug – Sep 2026</div>
+        <div class="item-meta">Apr 2026 – Jul 2026</div>
       </div>
-      <div class="item-sub">80-hour program. Led the Sawn team from idea to a working MVP; Sawn placed 4th at the final demo day.</div>
-    </div>
-
-    <div class="item">
-      <div class="item-header">
-        <div>
-          <span class="item-title">TAQAT (CodeMap 2026 program)</span>
-          <span class="item-subtitle"> — Backend Developer &amp; Team Leader, TeamLine</span>
-        </div>
-        <div class="item-meta">2026</div>
-      </div>
-      <div class="item-sub">TeamLine: team workspace platform with boards and tasks.</div>
-      <div class="item-sub">Code: <a href="https://github.com/Team-line/TeamLine-Backend" style="color:inherit;text-decoration:none;">github.com/Team-line/TeamLine-Backend</a></div>
+      <div class="item-sub">Team leader and the only backend developer of TeamLine, a Kanban workspace, in a team of five. Code: <a href="https://github.com/Team-line/TeamLine-Backend" style="color:inherit;text-decoration:none;">github.com/Team-line/TeamLine-Backend</a></div>
       <ul class="bullets">
-        <li>Led the team as Team Leader and built the backend.</li>
-        <li>Implemented JWT authentication with bcrypt and workspace roles (Lead, Member, Viewer) across 20+ protected endpoints.</li>
-        <li>Built boards, tasks, task comments, time tracking, real-time task updates and version-guarded task moves.</li>
+        <li>Built a REST API with 52 endpoints in 8 modules.</li>
+        <li>JWT access and refresh tokens, workspace roles, time tracking, CSV and PDF reports.</li>
+        <li>Real-time task updates and version-guarded task moves.</li>
       </ul>
       <div class="item-stack"><strong>Stack:</strong> Node.js, Express.js, MongoDB, Mongoose, JWT</div>
-    </div>
-
-    <div class="item">
-      <div class="item-header">
-        <div>
-          <span class="item-title">Aristo Software</span>
-          <span class="item-subtitle"> — Backend Developer Trainee</span>
-        </div>
-        <div class="item-meta">Completed May 2026</div>
-      </div>
-      <div class="item-sub">Khireej Qader program (90 hours).</div>
-      <ul class="bullets">
-        <li>Building backend endpoints with Node.js and Express.</li>
-        <li>Writing MongoDB queries and data models.</li>
-      </ul>
     </div>
   </section>
 
   <section>
-    <h2>TRAINING</h2>
-    
-    <div class="item">
-      <div class="item-header">
-        <div>
-          <span class="item-title">Gaza Sky Geeks</span>
-          <span class="item-subtitle"> — Market Ready Developer program</span>
-        </div>
-        <div class="item-meta">In progress, completing Nov 2026</div>
-      </div>
-    </div>
+    <h2>PROJECTS</h2>
 
     <div class="item">
       <div class="item-header">
         <div>
-          <span class="item-title">Masar Tech</span>
-          <span class="item-subtitle"> — Assistant Trainer, Startup MVP Bootcamp 2</span>
+          <span class="item-title">TalentVault</span>
+          <span class="item-subtitle"> — Team Lead &amp; Backend Lead</span>
         </div>
-        <div class="item-meta">Starting Nov 2026</div>
+        <div class="item-meta">Oct – Nov 2026</div>
       </div>
-    </div>
-
-    <div class="item">
-      <div class="item-header">
-        <div>
-          <span class="item-title">Udemy</span>
-          <span class="item-subtitle"> — The Complete Node.js Developer Course (Jonas Schmedtmann)</span>
-        </div>
-        <div class="item-meta">2024</div>
-      </div>
+      <div class="item-sub">Candidate profile system built for Simera: LLM extraction with fixed rules for conflicts. 96.3% of fields extracted correctly on the test dataset, 830 automated tests.</div>
+      <div class="item-stack"><strong>Stack:</strong> Node.js, Express.js, PostgreSQL, Jest</div>
     </div>
   </section>
 
@@ -305,7 +276,6 @@ const resumeHtml = `<!DOCTYPE html>
         </div>
         <div class="item-meta">2022 – 2027 (expected)</div>
       </div>
-      <div class="item-sub">CGPA 93.3</div>
       <div class="item-sub">Coursework: Operating Systems, Data Structures &amp; Algorithms, Database Systems, Advanced Database Systems, Computer Networks, Software Architecture, System Analysis &amp; Design.</div>
     </div>
   </section>
@@ -356,7 +326,7 @@ fs.writeFileSync(tempHtmlPath, resumeHtml, 'utf8');
 // Try Chrome or Edge
 const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const bin = fs.existsSync(chromePath) ? chromePath : edgePath;
+const bin = process.env.CHROME_PATH || (fs.existsSync(chromePath) ? chromePath : edgePath);
 
 console.log(`Using browser binary: ${bin}`);
 try {

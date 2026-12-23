@@ -101,7 +101,7 @@ export default function ContactInfo() {
           Available for Backend Engineering Opportunities
         </h3>
         <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-          Open to remote backend roles, internships and freelance projects.
+          Open to remote backend roles and freelance projects.
         </p>
       </div>
 
