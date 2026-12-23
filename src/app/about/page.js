@@ -9,7 +9,8 @@ import { buildProfileStructuredData, serializeJsonLd } from '@/lib/structuredDat
 
 export const metadata = {
   alternates: { canonical: '/about' },
-  title: 'About Mohammed Ferwana (محمد فروانة) | Backend Engineer',
+  // absolute: skip the site-name suffix from the layout template, the name is already in the title.
+  title: { absolute: 'About Mohammed Ferwana (محمد فروانة) | Backend Engineer' },
   description:
     'Mohammed Ferwana (محمد فروانة) is a backend engineer in Gaza. Engineering journey, philosophy, verified milestones, and technical capabilities.',
   openGraph: {
