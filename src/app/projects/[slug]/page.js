@@ -184,7 +184,7 @@ export default async function CaseStudyPage({ params }) {
                   Period
                 </span>
                 <span className="block text-[15px] text-text-primary leading-snug">
-                  Aug 2026 – Present
+                  Jun 2026 – Present
                 </span>
               </div>
               <div className="space-y-1">

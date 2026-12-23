@@ -13,7 +13,7 @@ const formattedTestRunDate = new Date(`${metrics.testRunDate}T00:00:00Z`).toLoca
 
 const facts = [
   { label: 'Stack', value: 'Node.js · Express · MongoDB' },
-  { label: 'Study', value: 'Computer Systems Engineering, Al-Azhar University, expected 2027' },
+  { label: 'Work', value: 'Backend Engineer, SAIOS Technology · Co-founder, Sawn' },
   { label: 'Base', value: 'Gaza, Palestine · Remote' },
 ];
 
@@ -164,7 +164,7 @@ export default function HeroSection() {
                 aria-hidden="true"
                 className="inline-block w-2 h-2 rounded-full bg-sun shrink-0"
               />
-              <span>Open to backend roles, internships and freelance projects</span>
+              <span>Open to remote backend roles and freelance projects</span>
             </dd>
           </div>
 
