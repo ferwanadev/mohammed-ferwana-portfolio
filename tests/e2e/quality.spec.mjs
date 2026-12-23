@@ -4,6 +4,7 @@ import { metrics } from '../../src/data/metrics.js';
 
 const OK_ROUTES = [
   '/',
+  '/services',
   '/projects',
   '/projects/insurflow',
   '/projects/teamline',
@@ -246,7 +247,7 @@ test.describe('Portfolio quality gates', () => {
     });
     const page = await context.newPage();
     try {
-      for (const route of ['/', '/about', '/experience', '/projects']) {
+      for (const route of ['/', '/services', '/about', '/experience', '/projects']) {
         const res = await page.goto(route, { waitUntil: 'domcontentloaded' });
         expect(res?.status(), `Expected 200 for ${route} with JS disabled`).toBe(200);
         const hiddenText = await collectHiddenTextFailures(page);

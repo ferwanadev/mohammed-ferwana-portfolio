@@ -12,6 +12,15 @@ export const commandGroups = [
         keywords: ['start', 'overview', 'main'],
       },
       {
+        id: 'nav-services',
+        label: 'Services',
+        shortcut: 'S',
+        action: 'navigate',
+        target: '/services',
+        icon: 'Wrench',
+        keywords: ['hire', 'freelance', 'api', 'ecommerce', 'saas', 'payments', 'fix'],
+      },
+      {
         id: 'nav-projects',
         label: 'Projects Overview',
         shortcut: 'P',
