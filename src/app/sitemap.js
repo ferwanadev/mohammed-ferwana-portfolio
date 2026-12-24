@@ -1,7 +1,7 @@
 import { siteMetadata } from '@/data/siteMetadata';
 import { projects } from '@/data/projects';
 
-const staticRoutes = ['/', '/about', '/projects', '/experience', '/contact'];
+const staticRoutes = ['/', '/about', '/projects', '/experience', '/contact', '/services'];
 
 export default function sitemap() {
   // Same filter as generateStaticParams in projects/[slug]/page.js, so the
