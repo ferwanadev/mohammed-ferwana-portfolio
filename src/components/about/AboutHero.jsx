@@ -1,6 +1,7 @@
 import RevealOnScroll from '@/components/shared/RevealOnScroll';
 import InteractivePortraitCard from '@/components/home/InteractivePortraitCard';
 import { aboutData } from '@/data/about';
+import { siteMetadata } from '@/data/siteMetadata';
 
 export default function AboutHero() {
   const { hero } = aboutData;
@@ -20,6 +21,9 @@ export default function AboutHero() {
                 </p>
                 <p lang="ar" dir="rtl" className="text-base sm:text-lg text-text-muted text-left">
                   محمد فروانة، مطور باك إند من غزة
+                </p>
+                <p className="text-sm text-text-muted">
+                  Also written as {siteMetadata.nameVariants.join(', ')}.
                 </p>
               </div>
 
