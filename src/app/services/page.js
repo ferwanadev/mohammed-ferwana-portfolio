@@ -56,6 +56,16 @@ const work = [
     text: 'نظام عربي لإدارة مشاريع الفرق ومتابعة المهام على لوحة واحدة.',
     role: 'دوري قائد الفريق ومطور الخلفية البرمجية.',
   },
+  {
+    name: 'متجر قهوة مختصة. نموذج تجريبي',
+    image: '/images/projects/demo-salla-store.webp',
+    alt: 'قسم المنتجات في متجر قهوة تجريبي على سلة',
+    text: 'متجر جهزته على سلة حتى ترى شكل متجرك بعد التجهيز.',
+    role: 'هذا نموذج وليس متجر عميل. المنتجات والأسعار للعرض فقط.',
+    width: 1308,
+    height: 512,
+    wide: true,
+  },
 ];
 
 const steps = [
@@ -137,14 +147,14 @@ export default function ServicesPage() {
         <h2 className={sectionTitle}>أعمال اشتغلت عليها</h2>
         <div className="mt-8 grid md:grid-cols-2 gap-10">
           {work.map((item) => (
-            <figure key={item.name}>
+            <figure key={item.name} className={item.wide ? 'md:col-span-2' : undefined}>
               <div className="rounded-2xl overflow-hidden border border-line bg-surface">
                 <Image
                   src={item.image}
                   alt={item.alt}
-                  width={1600}
-                  height={900}
-                  sizes="(min-width: 768px) 560px, 100vw"
+                  width={item.width ?? 1600}
+                  height={item.height ?? 900}
+                  sizes={item.wide ? '(min-width: 1152px) 1088px, 100vw' : '(min-width: 768px) 560px, 100vw'}
                   className="w-full h-auto"
                 />
               </div>
