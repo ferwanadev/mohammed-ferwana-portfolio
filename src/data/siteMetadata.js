@@ -20,6 +20,8 @@ export const siteMetadata = {
     github: 'https://github.com/ferwanadev',
     // The keys below feed structured data and the footer profile links.
     instagram: 'https://www.instagram.com/ferwanadev/',
+    facebook: 'https://www.facebook.com/ferwanadev',
+    x: 'https://x.com/ferwanadev',
     khamsat: 'https://khamsat.com/user/ferwanadev',
     mostaql: 'https://mostaql.com/u/ferwanadev',
     baaeed: 'https://baaeed.com/u/ferwanadev',
