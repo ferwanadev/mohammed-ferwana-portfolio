@@ -107,3 +107,7 @@ Optional `.env.local` values:
 ## Contact
 
 [LinkedIn](https://www.linkedin.com/in/mohammed-ferwana) · [GitHub](https://github.com/ferwanadev) · mohammedferwana2@gmail.com
+
+Mohammed Ferwana, Backend Engineer
+
+https://ferwanadev.vercel.app
