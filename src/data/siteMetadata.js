@@ -7,7 +7,7 @@ export const siteMetadata = {
   name: 'Mohammed Ferwana',
   alternateName: 'محمد فروانة',
   // Other spellings of the name, used in structured data, keywords and the About page.
-  nameVariants: ['Mohamed Ferwana', 'Muhammad Ferwana', 'Ferwana Mohammed'],
+  nameVariants: ['Mohamed Ferwana', 'Muhammad Ferwana', 'Ferwana Mohammed', 'محمد فروانه'],
   handle: 'ferwanadev',
   title: 'Backend Engineer',
   tagline: 'Backend engineer. Node.js, Express, MongoDB.',
