@@ -31,6 +31,8 @@ function buildPerson() {
       social.github,
       social.linkedin,
       social.instagram,
+      social.facebook,
+      social.x,
       social.khamsat,
       social.mostaql,
       social.baaeed,

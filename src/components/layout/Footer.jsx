@@ -8,6 +8,8 @@ import { siteMetadata } from '@/data/siteMetadata';
 // owner, which helps search engines treat them as one identity.
 const profileLinks = [
   { label: 'Instagram', href: siteMetadata.social.instagram },
+  { label: 'Facebook', href: siteMetadata.social.facebook },
+  { label: 'X', href: siteMetadata.social.x },
   { label: 'Khamsat', href: siteMetadata.social.khamsat },
   { label: 'Mostaql', href: siteMetadata.social.mostaql },
   { label: 'Baaeed', href: siteMetadata.social.baaeed },
@@ -17,7 +19,13 @@ const profileLinks = [
 ];
 
 export default function Footer() {
-  const allNavLinks = [...navigation.main, ...navigation.secondary];
+  // The Arabic services page is listed here only, so it has an internal link
+  // without taking a place in the header navigation.
+  const allNavLinks = [
+    ...navigation.main,
+    ...navigation.secondary,
+    { label: 'Services (Arabic)', href: '/services' },
+  ];
 
   return (
     <footer className="bg-bg-secondary/60 border-t border-border-subtle mt-24 md:mt-32">
