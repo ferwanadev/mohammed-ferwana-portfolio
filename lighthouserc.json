@@ -6,7 +6,8 @@
       "startServerReadyTimeout": 120000,
       "url": [
         "http://127.0.0.1:3100/",
-        "http://127.0.0.1:3100/projects/insurflow"
+        "http://127.0.0.1:3100/ar",
+        "http://127.0.0.1:3100/projects/sawn"
       ],
       "numberOfRuns": 3,
       "settings": {

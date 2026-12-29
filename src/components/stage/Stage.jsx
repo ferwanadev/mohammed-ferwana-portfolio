@@ -61,7 +61,8 @@ function startStage(stage) {
     folds.forEach((fold, n) => {
       const i = n % FOLDS;
       const right = n >= FOLDS;
-      const sway = Math.sin(time * 0.9 + i * 0.7 + (right ? 2 : 0)) * (1.6 + gap * 2.5);
+      // The outer fold stays still, so the stage never shows past the curtain.
+      const sway = i && Math.sin(time * 0.9 + i * 0.7 + (right ? 2 : 0)) * (1.6 + gap * 2.5);
       const x = right ? width - (i + 1.55) * step + sway : i * step + sway;
       fold.style.transform = `translate3d(${x}px,0,0) scaleX(${(step * 1.55) / full})`;
     });

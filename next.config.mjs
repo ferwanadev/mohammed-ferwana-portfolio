@@ -10,13 +10,16 @@ const nextConfig = {
     qualities: [60, 75],
   },
   async redirects() {
-    return [
-      {
-        source: '/lab',
-        destination: '/#learning-radar',
-        permanent: false,
-      },
-    ];
+    // Pages of the previous site.
+    return Object.entries({
+      '/about': '/',
+      '/experience': '/',
+      '/contact': '/',
+      '/projects': '/',
+      '/lab': '/',
+      '/services': '/ar',
+      '/projects/insurflow': '/projects/sawn',
+    }).map(([source, destination]) => ({ source, destination, permanent: true }));
   },
 };
 

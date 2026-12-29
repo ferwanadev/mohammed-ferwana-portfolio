@@ -1,6 +1,6 @@
 import ProjectPage from '@/components/project/ProjectPage';
-import { getContent } from '@/data/content';
 import { projects } from '@/data/work.mjs';
+import { buildMetadata } from '@/lib/seo';
 
 export const dynamicParams = false;
 
@@ -10,8 +10,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const { name, line } = getContent('ar').projects[slug];
-  return { title: name, description: line };
+  return buildMetadata('ar', slug);
 }
 
 export default async function ArabicProject({ params }) {

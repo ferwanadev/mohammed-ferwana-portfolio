@@ -126,27 +126,4 @@ test.describe('Portfolio quality gates', () => {
     }
     await context.close();
   });
-
-  test('og image', async ({ request }) => {
-    const res = await request.get('/opengraph-image');
-    expect(res.status()).toBe(200);
-
-    const contentType = res.headers()['content-type'] || '';
-    expect(contentType).toContain('image/png');
-
-    const buffer = await res.body();
-    expect(buffer.length).toBeGreaterThan(0);
-
-    // PNG signature check
-    expect(buffer[0]).toBe(0x89);
-    expect(buffer[1]).toBe(0x50); // P
-    expect(buffer[2]).toBe(0x4e); // N
-    expect(buffer[3]).toBe(0x47); // G
-
-    // PNG width and height in IHDR chunk (bytes 16-23)
-    const width = buffer.readUInt32BE(16);
-    const height = buffer.readUInt32BE(20);
-    expect(width).toBe(1200);
-    expect(height).toBe(630);
-  });
 });

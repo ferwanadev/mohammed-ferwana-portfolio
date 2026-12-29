@@ -189,3 +189,22 @@ test('the language link opens the same page in the other language', async ({ pag
   await expect(page).toHaveURL(/\/ar$/);
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 });
+
+test('the side curtains always reach the edge of the window', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 810 });
+  await page.addInitScript(() => sessionStorage.setItem('curtain-seen', '1'));
+  await page.goto('/ar');
+  await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
+  // The folds sway, so watch them for a few seconds.
+  const gap = await page.evaluate(async () => {
+    const edge = (side) => document.querySelector(`.fold.${side}`).getBoundingClientRect();
+    let worst = 0;
+    const end = performance.now() + 4000;
+    while (performance.now() < end) {
+      await new Promise(requestAnimationFrame);
+      worst = Math.max(worst, edge('left').left, document.documentElement.clientWidth - edge('right').right);
+    }
+    return worst;
+  });
+  expect(gap).toBeLessThan(0.1);
+});
