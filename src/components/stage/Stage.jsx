@@ -219,10 +219,7 @@ export default function Stage({ lang, text, large, small, children }) {
         {large.map((project, i) => (
           <div key={project.slug} className="words" data-scene-holder={i + 1} style={{ '--row': i + 2 }}>
             <h2>{project.text.name}</h2>
-            <p>
-              {project.text.line}
-              {project.text.note ? ` ${project.text.note}` : ''}
-            </p>
+            <p>{project.text.stageLine}</p>
             <Link className="text-link" href={pathFor(lang, project.slug)} data-project-link={i} aria-label={`${text.open}: ${project.text.name}`}>
               {text.open}
             </Link>

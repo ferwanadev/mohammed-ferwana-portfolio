@@ -9,9 +9,9 @@ export const en = {
   header: { skip: 'Skip to main content', home: 'Mohammed Ferwana', otherLanguage: 'العربية' },
   hero: {
     // Each line break is a line of the headline.
-    title: 'Systems\nthat suit\nyour business.',
+    title: 'Your system,\nready in weeks.',
     intro:
-      "I'm Mohammed Ferwana, a software engineer. I build management systems and web apps, from the first idea to launch.",
+      "I'm Mohammed Ferwana, a software engineer. I build your platform, system or store, and you see the first screen before you pay.",
   },
   whatsapp: {
     button: 'Message me on WhatsApp',
@@ -24,6 +24,7 @@ export const en = {
       name: 'Sawn',
       short: 'Sawn',
       line: 'A motor insurance claims platform, built for several companies to share while each one sees only its own data. I am a co-founder and the only backend engineer.',
+      stageLine: 'Car insurance claims in one place, and each company sees only its own data. I am a co-founder and built the backend alone. The picture uses sample data.',
       role: 'Co-founder, team lead and the only backend engineer, in a team of four.',
       problem:
         'Several insurance companies need to work on one platform. Each company must see only its own claims, and every claim must go through its steps in the right order.',
@@ -42,6 +43,7 @@ export const en = {
       name: 'SAIOS Academy',
       short: 'SAIOS',
       line: 'A live Arabic learning platform. I built its whole backend, including accounts and permissions.',
+      stageLine: 'A live Arabic learning platform. Each user signs in and reaches only what is theirs. I built its whole backend.',
       role: 'I built the whole backend and I am responsible for it.',
       problem:
         'A learning platform has many kinds of users. Each one must reach only what belongs to them.',
@@ -59,6 +61,7 @@ export const en = {
       name: 'TeamLine',
       short: 'TeamLine',
       line: 'An Arabic task board for teams. I led the team and was its only backend developer.',
+      stageLine: "The team's tasks on one board, and every change shows for everyone at once. I led the team and built the backend alone.",
       role: 'Team leader and the only backend developer, in a team of five.',
       problem: 'Small teams follow their tasks in several places, so nobody is sure who does what.',
       built:
@@ -76,6 +79,7 @@ export const en = {
       name: 'PCED website',
       short: 'PCED',
       line: 'A website in two languages and a dashboard for an environmental organisation. I built all of it.',
+      stageLine: 'A website in Arabic and English for an environmental organisation, with a control panel. I built all of it.',
       role: 'I built all of it: the website, the dashboard and the backend.',
       problem:
         'The organisation needed one website in Arabic and English, with a dashboard behind it.',

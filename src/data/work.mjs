@@ -4,6 +4,19 @@
 // `hue` shifts the wine colour of the stage. `detail` is a second real image.
 export const projects = [
   {
+    slug: 'saios-academy',
+    size: 'large',
+    hue: 14,
+    image: { src: '/images/projects/saios-academy.webp', width: 1600, height: 900 },
+    detail: null,
+    blank: null,
+    crops: [
+      { x: 259, y: 220, w: 373, h: 373, lift: 105, shape: 'circle' },
+      { x: 588, y: 24, w: 596, h: 53, lift: 65, shape: 'pill' },
+    ],
+    links: { live: 'https://academy.saios.space/ar', code: null },
+  },
+  {
     slug: 'sawn',
     size: 'large',
     hue: 8,
@@ -19,19 +32,6 @@ export const projects = [
       live: 'https://insurflow-dashboard.vercel.app',
       code: 'https://github.com/InsurFlow-Team/insurflow-backend',
     },
-  },
-  {
-    slug: 'saios-academy',
-    size: 'large',
-    hue: 14,
-    image: { src: '/images/projects/saios-academy.webp', width: 1600, height: 900 },
-    detail: null,
-    blank: null,
-    crops: [
-      { x: 259, y: 220, w: 373, h: 373, lift: 105, shape: 'circle' },
-      { x: 588, y: 24, w: 596, h: 53, lift: 65, shape: 'pill' },
-    ],
-    links: { live: 'https://academy.saios.space/ar', code: null },
   },
   {
     slug: 'teamline',

@@ -34,18 +34,13 @@ html {
 }
 
 body {
-  font-family: var(--font-site), "El Messiri", Tahoma, sans-serif;
+  font-family: var(--font-site), "IBM Plex Sans Arabic", Tahoma, sans-serif;
   font-size: 21px;
   font-weight: 500;
-  line-height: 1.75;
+  line-height: 1.7;
   color: var(--cream);
   background: var(--wine);
   overflow-x: clip;
-}
-
-:lang(en) body,
-body:lang(en) {
-  line-height: 1.6;
 }
 
 img {
@@ -642,7 +637,7 @@ html:not(.live) .trio ul {
   padding-inline: 14px;
   border-radius: 8px;
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
   opacity: 0.82;
 }
 
@@ -710,6 +705,25 @@ html:not(.live) .trio ul {
 
   to {
     transform: translateX(var(--open)) scaleX(0.1);
+  }
+}
+
+/* Wide windows: the column and the headline fit the longer line of each language. */
+@media (min-width: 641px) and (min-aspect-ratio: 1/1) {
+  .live:lang(ar) .words {
+    width: min(480px, 33vw);
+  }
+
+  .live:lang(en) .words {
+    width: min(440px, 30vw);
+  }
+
+  .live:lang(ar) .words h1 {
+    font-size: min(84px, 5.6vw, 14svh);
+  }
+
+  .live:lang(en) .words h1 {
+    font-size: min(68px, 4.4vw, 12svh);
   }
 }
 
@@ -856,6 +870,12 @@ html:not(.live) .trio ul {
 
 /* Short, wide windows such as a phone on its side */
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  /* The wider column would run into the lifted parts of the screen. */
+  .live:lang(ar) .words,
+  .live:lang(en) .words {
+    width: min(440px, 30vw);
+  }
+
   .site-header {
     padding-block: 2px;
     font-size: 16px;
@@ -931,7 +951,7 @@ html:not(.live) .trio ul {
   padding-block: 26px;
   border-block-start: 2px solid rgba(20, 16, 30, 0.2);
   font-size: clamp(26px, 3.7vw, 56px);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
   counter-increment: step;
 }

@@ -2,10 +2,10 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const HOMES = [
-  { path: '/', lang: 'en', dir: 'ltr', prefix: '/projects/' },
-  { path: '/ar', lang: 'ar', dir: 'rtl', prefix: '/ar/projects/' },
+  { path: '/', lang: 'en', dir: 'ltr', prefix: '/projects/', headline: 'Your system, ready in weeks.' },
+  { path: '/ar', lang: 'ar', dir: 'rtl', prefix: '/ar/projects/', headline: 'نظامك جاهز خلال أسابيع.' },
 ];
-const SLUGS = ['sawn', 'saios-academy', 'teamline', 'pced', 'talentvault', 'pal-store', 'salla-coffee-demo'];
+const SLUGS = ['saios-academy', 'sawn', 'teamline', 'pced', 'talentvault', 'pal-store', 'salla-coffee-demo'];
 const SIZES = [
   [390, 844],
   [844, 390],
@@ -40,7 +40,13 @@ const isOnTop = (locator) =>
 const curtainWidth = (page) =>
   page.evaluate(() => Math.max(...[...document.querySelectorAll('.fold.left')].map((f) => f.getBoundingClientRect().right)));
 
-for (const { path, lang, dir, prefix } of HOMES) {
+for (const { path, lang, dir, prefix, headline } of HOMES) {
+  test(`${path} opens with the headline in the site font`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('h1')).toHaveText(headline);
+    expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(/Plex/);
+  });
+
   test(`${path} sets the language, one h1 and seven project links`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);

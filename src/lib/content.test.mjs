@@ -26,7 +26,7 @@ test('both languages have the same keys', () => {
 test('every project has text in both languages, in stage order', () => {
   assert.deepEqual(
     projects.map((project) => project.slug),
-    ['sawn', 'saios-academy', 'teamline', 'pced', 'talentvault', 'pal-store', 'salla-coffee-demo'],
+    ['saios-academy', 'sawn', 'teamline', 'pced', 'talentvault', 'pal-store', 'salla-coffee-demo'],
   );
   for (const { slug } of projects) {
     for (const content of both) assert.ok(content.projects[slug].line, slug);
@@ -59,4 +59,12 @@ test('Sawn is labelled as demo data and the Salla store as a sample', () => {
     assert.ok(content.projects['salla-coffee-demo'].note);
     assert.match(content.projects['salla-coffee-demo'].line, /sample|نموذج/);
   }
+});
+
+test('the four large projects have a line for the stage', () => {
+  for (const { slug } of projects.filter((project) => project.size === 'large')) {
+    for (const content of both) assert.ok(content.projects[slug].stageLine, slug);
+  }
+  assert.match(ar.projects.sawn.stageLine, /بيانات تجريبية/);
+  assert.match(en.projects.sawn.stageLine, /sample data/);
 });
