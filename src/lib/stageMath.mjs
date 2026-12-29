@@ -10,10 +10,14 @@ const CLOSE_END = 5.9;
 export const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 export const span = (value, from, to) => clamp((value - from) / (to - from));
 export const mix = (from, to, amount) => from + (to - from) * amount;
+/** Share of the remaining distance to cover in `seconds`. The same speed at any frame rate. */
+export const ease = (seconds, speed) => 1 - Math.exp(-seconds * speed);
 export const smooth = (t) => t * t * (3 - 2 * t);
-export const outExpo = (t) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
 
-/** Scroll progress (0 to 1) to the current scene. Each scene rests, then moves on. */
+/**
+ * Scroll progress (0 to 1) to the current scene. Each scene rests, then moves on.
+ * `exit` closes the curtain at the end: 0 is open, 1 is closed.
+ */
 export function sceneAt(progress) {
   const raw = clamp(progress) * STEPS;
   const base = Math.floor(raw);
@@ -26,12 +30,6 @@ export function sceneAt(progress) {
 /** The scroll progress where a scene is at rest. */
 export function scrollForScene(scene) {
   return (scene + 0.2) / STEPS;
-}
-
-/** 1 is a closed curtain, 0 is fully open. */
-export function curtainGap({ elapsed, exit, intro }) {
-  const opening = intro ? 1 - smooth(clamp((elapsed - 0.25) / 1.7)) : 0;
-  return Math.max(opening, exit);
 }
 
 /**
@@ -55,7 +53,8 @@ export function cardPose({ index, scene, width, height, stacked }) {
     offset >= 0
       ? {
           x: baseX - offset * width * 0.1,
-          y: baseY - offset * 12,
+          // On phones the next screen must rise further to stay hidden behind this one.
+          y: baseY - offset * (stacked ? height * 0.05 : 12),
           z: -offset * 360,
           rotateY: 13 + Math.min(1, offset) * 22,
           rotateZ: 0,

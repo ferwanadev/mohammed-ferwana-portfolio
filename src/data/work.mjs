@@ -47,7 +47,7 @@ export const projects = [
     slug: 'pced',
     size: 'large',
     image: { src: '/images/projects/pced.webp', width: 2160, height: 1215 },
-    blank: null,
+    blank: '#4b4742',
     crops: [{ x: 192, y: 489, w: 351, h: 280, lift: 125, shape: 'card' }],
     links: { live: 'https://pced.vercel.app', code: null },
   },

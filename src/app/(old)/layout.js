@@ -8,7 +8,7 @@ import Footer from '@/components/layout/Footer';
 import HideOnStandalone from '@/components/layout/HideOnStandalone';
 import CommandPalette from '@/components/overlays/CommandPalette';
 import MotionProvider from '@/components/shared/MotionProvider';
-import './globals.css';
+import '../globals.css';
 
 const monaSans = Mona_Sans({
   subsets: ['latin'],

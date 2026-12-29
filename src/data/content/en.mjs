@@ -8,7 +8,8 @@ export const en = {
   },
   header: { skip: 'Skip to main content', home: 'Mohammed Ferwana', otherLanguage: 'العربية' },
   hero: {
-    title: ['Systems that suit', 'your business.'],
+    // Each line break is a line of the headline.
+    title: 'Systems\nthat suit\nyour business.',
     intro:
       "I'm Mohammed Ferwana, a software engineer. I build management systems and web apps, from the first idea to launch.",
   },
@@ -22,10 +23,10 @@ export const en = {
     sawn: {
       name: 'Sawn',
       short: 'Sawn',
-      line: 'A motor insurance claims platform. Several companies use it, and each one sees only its own data. I am a co-founder and the only backend engineer.',
+      line: 'A motor insurance claims platform, built for several companies to share while each one sees only its own data. I am a co-founder and the only backend engineer.',
       role: 'Co-founder, team lead and the only backend engineer, in a team of four.',
       problem:
-        'Several insurance companies share one platform. Each company must see only its own claims, and every claim must go through its steps in the right order.',
+        'Several insurance companies need to work on one platform. Each company must see only its own claims, and every claim must go through its steps in the right order.',
       built:
         'Everything behind the screens: filing a claim, assessing the damage on site and the officer’s review. The system refuses any step taken out of order and keeps the full history of each claim.',
       technical: [

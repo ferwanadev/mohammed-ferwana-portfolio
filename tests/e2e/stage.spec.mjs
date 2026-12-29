@@ -1,0 +1,191 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const HOMES = [
+  { path: '/', lang: 'en', dir: 'ltr', prefix: '/projects/' },
+  { path: '/ar', lang: 'ar', dir: 'rtl', prefix: '/ar/projects/' },
+];
+const SLUGS = ['sawn', 'saios-academy', 'teamline', 'pced', 'talentvault', 'pal-store', 'salla-coffee-demo'];
+const SIZES = [
+  [390, 844],
+  [844, 390],
+  [768, 1024],
+  [900, 700],
+  [1024, 600],
+  [1440, 900],
+];
+const SCENES = 6;
+
+const sceneOpacity = (page, scene) =>
+  page.locator(`[data-scene-holder="${scene}"]`).evaluate((el) => Number(getComputedStyle(el).opacity));
+
+/** Scrolls to a scene and waits until it is fully on show. */
+async function goToScene(page, scene) {
+  await page.evaluate((index) => {
+    const stage = document.querySelector('.stage');
+    const room = stage.offsetHeight - document.querySelector('.pin').clientHeight;
+    window.scrollTo({ top: stage.offsetTop + ((index + 0.2) / 5.95) * room, behavior: 'instant' });
+  }, scene);
+  await expect.poll(() => sceneOpacity(page, scene)).toBe(1);
+}
+
+/** True when a point in the middle of the element belongs to it, not to something above. */
+const isOnTop = (locator) =>
+  locator.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return el.contains(hit);
+  });
+
+const curtainWidth = (page) =>
+  page.evaluate(() => Math.max(...[...document.querySelectorAll('.fold.left')].map((f) => f.getBoundingClientRect().right)));
+
+for (const { path, lang, dir, prefix } of HOMES) {
+  test(`${path} sets the language, one h1 and seven project links`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('html')).toHaveAttribute('dir', dir);
+    await expect(page.locator('h1')).toHaveCount(1);
+    for (const slug of SLUGS) await expect(page.locator(`main a[href="${prefix}${slug}"]`)).toHaveCount(1);
+  });
+
+  for (const mode of ['JavaScript off', 'reduced motion', 'main script blocked']) {
+    test(`${path} shows everything with ${mode}`, async ({ browser }) => {
+      test.setTimeout(45000);
+      const context = await browser.newContext({
+        javaScriptEnabled: mode !== 'JavaScript off',
+        reducedMotion: mode === 'reduced motion' ? 'reduce' : 'no-preference',
+        viewport: { width: 1280, height: 800 },
+      });
+      const page = await context.newPage();
+      if (mode === 'main script blocked') await page.route('**/_next/static/**/*.js', (route) => route.abort());
+      await page.goto(path);
+      if (mode === 'main script blocked') await expect(page.locator('html')).not.toHaveClass(/live/, { timeout: 12000 });
+      await expect(page.locator('.curtain')).toBeHidden();
+      const items = page.locator('.words :is(h1, h2, p, a), .trio :is(h2, strong, img), .card .face');
+      expect(await items.count()).toBeGreaterThan(20);
+      for (const item of await items.all()) {
+        await expect(item).toBeVisible();
+        expect(await item.evaluate((el) => {
+          for (let node = el; node; node = node.parentElement) if (getComputedStyle(node).opacity !== '1') return false;
+          return true;
+        })).toBe(true);
+      }
+      const boxes = await page.locator('.words, .card, .trio').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()));
+      for (let a = 0; a < boxes.length; a += 1) {
+        for (let b = a + 1; b < boxes.length; b += 1) {
+          const apart = boxes[a].right <= boxes[b].left + 1 || boxes[b].right <= boxes[a].left + 1 || boxes[a].bottom <= boxes[b].top + 1 || boxes[b].bottom <= boxes[a].top + 1;
+          expect(apart, `blocks ${a} and ${b} overlap`).toBe(true);
+        }
+      }
+      await context.close();
+    });
+  }
+
+  for (const [width, height] of SIZES) {
+    test(`${path} at ${width}x${height}: button in view, text clear of the screens, no sideways scroll`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      // The opening curtain has its own test. Start this one with it already open.
+      await page.addInitScript(() => sessionStorage.setItem('curtain-seen', '1'));
+      await page.goto(path);
+      await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
+      await goToScene(page, 0);
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      const button = page.locator('.hero .button');
+      const box = await button.boundingBox();
+      expect(box.y + box.height).toBeLessThanOrEqual(height);
+      expect(await isOnTop(button)).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+
+      for (let scene = 0; scene < SCENES; scene += 1) {
+        await goToScene(page, scene);
+        const problems = await page.evaluate(() => {
+          const out = [];
+          const shown = (el) => Number(getComputedStyle(el).opacity) > 0.5 && getComputedStyle(el).visibility !== 'hidden';
+          const holder = [...document.querySelectorAll('.words, .trio')].filter(shown);
+          if (holder.length !== 1) out.push(`${holder.length} text blocks on show`);
+          const header = [...document.querySelectorAll('.site-header a')].map((a) => a.getBoundingClientRect());
+          const screens = [...document.querySelectorAll('.card')]
+            .filter((card) => getComputedStyle(card).visibility !== 'hidden')
+            .flatMap((card) => [card.querySelector('.face'), ...[...card.querySelectorAll('.part')].filter(shown)])
+            .map((el) => el.getBoundingClientRect());
+          const hit = (a, b) => a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2;
+          for (const el of holder[0]?.querySelectorAll('h1 span, h2, p, a, strong') ?? []) {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            for (const r of range.getClientRects()) {
+              if (!r.width) continue;
+              if (r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > innerHeight) out.push(`outside: ${el.textContent.slice(0, 24)}`);
+              if (screens.some((s) => hit(r, s))) out.push(`over a screen: ${el.textContent.slice(0, 24)}`);
+              if (header[0].bottom > 0 && header.some((h) => hit(r, h))) out.push(`over the header: ${el.textContent.slice(0, 24)}`);
+            }
+          }
+          return [...new Set(out)];
+        });
+        expect(problems, `scene ${scene}`).toEqual([]);
+      }
+      // The arch line would cut through the text of the last scene.
+      await expect(page.locator('.arch')).toHaveCSS('opacity', '0');
+      // One line of text in the closing button.
+      expect((await page.locator('#talk .button').boundingBox()).height).toBeLessThan(75);
+    });
+  }
+
+  for (const reducedMotion of ['reduce', 'no-preference']) {
+    test(`${path} has no accessibility violations with motion set to ${reducedMotion}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion });
+      await page.goto(path);
+      await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 4000 });
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+    });
+  }
+
+  test(`${path} opened at #talk is not behind the curtain`, async ({ page }) => {
+    await page.goto(`${path}#talk`);
+    await page.waitForTimeout(600);
+    const button = page.locator('#talk .button');
+    await expect(button).toBeInViewport();
+    expect(await isOnTop(button)).toBe(true);
+  });
+
+  test(`${path} brings a project forward when its link gets keyboard focus`, async ({ page }) => {
+    await page.goto(path);
+    await page.waitForTimeout(2400);
+    for (const slug of ['pced', 'pal-store']) {
+      const link = page.locator(`main a[href="${prefix}${slug}"]`);
+      for (let i = 0; i < 25 && !(await link.evaluate((el) => el === document.activeElement)); i += 1) await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+      await page.waitForTimeout(900);
+      expect(await link.evaluate((el) => Number(getComputedStyle(el.closest('[data-scene-holder]')).opacity))).toBeGreaterThan(0.95);
+    }
+  });
+}
+
+test('the opening curtain plays once per visit and opens within two seconds', async ({ page }) => {
+  await page.goto('/ar');
+  expect(await page.evaluate(() => sessionStorage.getItem('curtain-seen'))).toBe('1');
+  await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 4000 });
+  expect(await curtainWidth(page)).toBeLessThan(120);
+  await page.reload();
+  await expect(page.locator('html')).not.toHaveClass(/intro/);
+  expect(await curtainWidth(page)).toBeLessThan(120);
+});
+
+test('the curtain closes after the last scene', async ({ page }) => {
+  await page.goto('/ar');
+  await page.waitForTimeout(2400);
+  await page.evaluate(() => {
+    const stage = document.querySelector('.stage');
+    window.scrollTo({ top: stage.offsetHeight - window.innerHeight, behavior: 'instant' });
+  });
+  await page.waitForTimeout(1200);
+  expect(await curtainWidth(page)).toBeGreaterThan(600);
+});
+
+test('the language link opens the same page in the other language', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.site-header a[lang="ar"]').click();
+  await expect(page).toHaveURL(/\/ar$/);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+});

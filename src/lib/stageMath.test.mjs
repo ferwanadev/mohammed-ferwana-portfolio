@@ -1,13 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { SCENES, cardPose, curtainGap, sceneAt, scrollForScene } from './stageMath.mjs';
-
-test('the curtain starts closed, opens within two seconds and closes at the end', () => {
-  assert.equal(curtainGap({ elapsed: 0, exit: 0, intro: true }), 1);
-  assert.equal(curtainGap({ elapsed: 2, exit: 0, intro: true }), 0);
-  assert.equal(curtainGap({ elapsed: 0, exit: 0, intro: false }), 0);
-  assert.equal(curtainGap({ elapsed: 9, exit: 1, intro: true }), 1);
-});
+import { SCENES, cardPose, ease, sceneAt, scrollForScene } from './stageMath.mjs';
 
 test('scrollForScene lands exactly on each scene with the curtain open', () => {
   assert.equal(SCENES, 6);
@@ -44,4 +37,10 @@ test('only finite numbers reach the page', () => {
       }
     }
   }
+});
+
+test('easing covers the same distance in the same time at 60 and 15 frames a second', () => {
+  const left = (frames) => (1 - ease(1 / frames, 9)) ** frames;
+  assert.ok(Math.abs(left(60) - left(15)) < 1e-9);
+  assert.ok(left(60) < 0.001);
 });
