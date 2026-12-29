@@ -208,3 +208,18 @@ test('the side curtains always reach the edge of the window', async ({ page }) =
   });
   expect(gap).toBeLessThan(0.1);
 });
+
+for (const path of ['/', '/ar']) {
+  test(`${path} loads the first screen first and each font once`, async ({ page }) => {
+    const fonts = [];
+    page.on('response', async (response) => {
+      if (response.url().endsWith('.woff2')) fonts.push(response.body().then((body) => body.length));
+    });
+    await page.goto(path, { waitUntil: 'networkidle' });
+    const sizes = await Promise.all(fonts);
+    expect(new Set(sizes).size, `font files: ${sizes}`).toBe(sizes.length);
+    await expect(page.locator('link[rel="preload"][as="image"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="preload"][as="image"]')).toHaveAttribute('fetchpriority', 'high');
+    await expect(page.locator('.card .face').first()).toHaveAttribute('fetchpriority', 'high');
+  });
+}

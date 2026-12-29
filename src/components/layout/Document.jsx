@@ -1,5 +1,5 @@
 import { getContent } from '@/data/content';
-import { arabicFont, latinFont } from '@/lib/fonts';
+import { siteFont } from '@/lib/fonts';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 
@@ -10,10 +10,9 @@ const stageScript = `(function(){var d=document.documentElement;if(matchMedia('(
 
 export default function Document({ lang, children }) {
   const { header } = getContent(lang);
-  const font = lang === 'ar' ? arabicFont : latinFont;
 
   return (
-    <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} className={font.variable} suppressHydrationWarning>
+    <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} className={siteFont.variable} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: stageScript }} />
         <a href="#main-content" className="skip-link">

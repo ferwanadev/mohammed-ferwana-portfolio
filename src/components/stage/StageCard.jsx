@@ -26,7 +26,7 @@ export default function StageCard({ project, index, alt, priority }) {
       <div className="reflection" style={{ backgroundImage: url }} aria-hidden="true" />
       <div className="edge" aria-hidden="true" />
       <div className="rim" aria-hidden="true" />
-      <Image className="face" src={image.src} width={image.width} height={image.height} alt={alt} priority={priority} unoptimized />
+      <Image className="face" src={image.src} width={image.width} height={image.height} alt={alt} preload={priority} fetchPriority={priority ? 'high' : undefined} unoptimized />
       {blank && crops.map((crop) => <div key={`gap${crop.x}`} className="gap" style={{ ...box(crop, image), background: blank, borderRadius: RADIUS[crop.shape] }} aria-hidden="true" />)}
       {crops.map((crop) => (
         <div

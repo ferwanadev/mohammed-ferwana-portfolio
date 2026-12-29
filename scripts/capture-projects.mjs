@@ -60,7 +60,9 @@ if (shots.length) {
         await page.evaluate((y) => window.scrollTo(0, y), top);
         await page.waitForTimeout(5000);
         const clip = { x: 0, y: trim, width: 1440, height: 810 - trim };
-        await save(name, sharp(await page.screenshot({ clip, timeout: 45000 })));
+        const picture = sharp(await page.screenshot({ clip, timeout: 45000 }));
+        // The stage shows a screen at 840 pixels at most, so 1600 is sharp enough.
+        await save(name, name.endsWith('-detail') ? picture : picture.resize(1600));
       }),
     );
   } finally {
