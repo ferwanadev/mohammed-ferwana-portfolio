@@ -68,3 +68,23 @@ test('the four large projects have a line for the stage', () => {
   assert.match(ar.projects.sawn.stageLine, /بيانات تجريبية/);
   assert.match(en.projects.sawn.stageLine, /sample data/);
 });
+
+test('services show the agreed durations and no prices', () => {
+  for (const content of both) {
+    assert.deepEqual(content.services.items.map((item) => item.key), ['platform', 'system', 'website', 'store']);
+    assert.doesNotMatch(JSON.stringify(content.services), /\$|ريال|درهم|USD|SAR|AED/);
+  }
+  assert.deepEqual(
+    ar.services.items.map((item) => item.time),
+    ['4 إلى 6 أسابيع', 'أسبوعان إلى 3 أسابيع للنسخة الأولى', 'أسبوع إلى أسبوعين', 'أسبوع إلى أسبوعين'],
+  );
+  assert.deepEqual(
+    en.services.items.map((item) => item.time),
+    ['4 to 6 weeks', '2 to 3 weeks for the first version', '1 to 2 weeks', '1 to 2 weeks'],
+  );
+});
+
+test('the coffee store stays marked as a demo where it is offered as proof', () => {
+  assert.match(ar.services.proofNames['salla-coffee-demo'], /تجريبي/);
+  assert.match(en.services.proofNames['salla-coffee-demo'], /Demo/);
+});

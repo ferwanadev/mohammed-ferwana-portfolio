@@ -13,11 +13,15 @@ const TALENTVAULT = 'https://simera-p3-web.vercel.app';
 // `top` is how far down the page the picture starts. `trim` cuts a fixed header off.
 const SHOTS = {
   'saios-academy': { url: SAIOS, top: 0 },
+  'saios-academy-phone': { url: `${SAIOS}/login`, top: 0, phone: true },
+  'pced-phone': { url: PCED, top: 0, phone: true },
   pced: { url: PCED, top: 0 },
   talentvault: { url: TALENTVAULT, top: 0 },
   'pced-detail': { url: PCED, top: 1480, trim: 135 },
   'talentvault-detail': { url: TALENTVAULT, top: 1050 },
 };
+// A tall phone screen, saved 520 pixels wide.
+const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.5, isMobile: true };
 const CLOSE_UPS = {
   'sawn-detail': { from: 'sawn', left: 330, top: 155, width: 1250, height: 600 },
   'teamline-detail': { from: 'teamline', left: 90, top: 262, width: 1185, height: 440 },
@@ -51,18 +55,20 @@ if (shots.length) {
   const browser = await launch();
   try {
     await Promise.all(
-      shots.map(async ([name, { url, top, trim = 0 }]) => {
-        const page = await browser.newPage({ viewport: { width: 1440, height: 810 }, deviceScaleFactor: 1.5 });
+      shots.map(async ([name, { url, top, trim = 0, phone }]) => {
+        const size = phone ? PHONE : { viewport: { width: 1440, height: 810 }, deviceScaleFactor: 1.5 };
+        const page = await browser.newPage(size);
         await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
         await page.evaluate(() => document.fonts.ready);
         // The sites load their content after the first paint.
         await page.waitForFunction((y) => document.documentElement.scrollHeight >= y + innerHeight, top, { timeout: 30000 });
         await page.evaluate((y) => window.scrollTo(0, y), top);
         await page.waitForTimeout(5000);
-        const clip = { x: 0, y: trim, width: 1440, height: 810 - trim };
+        const clip = { x: 0, y: trim, width: size.viewport.width, height: size.viewport.height - trim };
         const picture = sharp(await page.screenshot({ clip, timeout: 45000 }));
         // The stage shows a screen at 840 pixels at most, so 1600 is sharp enough.
-        await save(name, name.endsWith('-detail') ? picture : picture.resize(1600));
+        const width = phone ? 520 : 1600;
+        await save(name, name.endsWith('-detail') ? picture : picture.resize(width));
       }),
     );
   } finally {

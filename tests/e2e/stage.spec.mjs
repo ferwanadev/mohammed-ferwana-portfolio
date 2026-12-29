@@ -52,7 +52,7 @@ for (const { path, lang, dir, prefix, headline } of HOMES) {
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('html')).toHaveAttribute('dir', dir);
     await expect(page.locator('h1')).toHaveCount(1);
-    for (const slug of SLUGS) await expect(page.locator(`main a[href="${prefix}${slug}"]`)).toHaveCount(1);
+    for (const slug of SLUGS) await expect(page.locator(`.stage a[href="${prefix}${slug}"]`)).toHaveCount(1);
   });
 
   for (const mode of ['JavaScript off', 'reduced motion', 'main script blocked']) {
@@ -159,7 +159,7 @@ for (const { path, lang, dir, prefix, headline } of HOMES) {
     await page.goto(path);
     await page.waitForTimeout(2400);
     for (const slug of ['pced', 'pal-store']) {
-      const link = page.locator(`main a[href="${prefix}${slug}"]`);
+      const link = page.locator(`.stage a[href="${prefix}${slug}"]`);
       for (let i = 0; i < 25 && !(await link.evaluate((el) => el === document.activeElement)); i += 1) await page.keyboard.press('Tab');
       await expect(link).toBeFocused();
       await page.waitForTimeout(900);

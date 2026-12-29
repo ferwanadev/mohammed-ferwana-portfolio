@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Stage from '@/components/stage/Stage';
 import WhatsAppButton from '@/components/shared/WhatsAppButton';
+import Services from './Services';
 import { getContent } from '@/data/content';
 import { projects } from '@/data/work.mjs';
 
@@ -25,6 +26,8 @@ export default function HomePage({ lang }) {
         <p>{hero.intro}</p>
         <WhatsAppButton lang={lang} />
       </Stage>
+
+      <Services lang={lang} />
 
       <section className="me">
         <div className="wrap">
