@@ -1,11 +1,14 @@
 // Project facts that do not change with the language, in stage order.
 // Words live in src/data/content. Crops are parts of a screenshot, in its own
 // pixels, that lift off the screen. `blank` is the colour left behind them.
+// `hue` shifts the wine colour of the stage. `detail` is a second real image.
 export const projects = [
   {
     slug: 'sawn',
     size: 'large',
+    hue: 8,
     image: { src: '/images/projects/sawn.webp', width: 1600, height: 900 },
+    detail: { src: '/images/projects/sawn-detail.webp', width: 1250, height: 600 },
     blank: '#f5f7f9',
     crops: [
       { x: 552, y: 173, w: 189, h: 140, lift: 120, shape: 'card' },
@@ -20,7 +23,9 @@ export const projects = [
   {
     slug: 'saios-academy',
     size: 'large',
+    hue: 14,
     image: { src: '/images/projects/saios-academy.webp', width: 2160, height: 1215 },
+    detail: null,
     blank: null,
     crops: [
       { x: 350, y: 297, w: 504, h: 504, lift: 105, shape: 'circle' },
@@ -31,7 +36,9 @@ export const projects = [
   {
     slug: 'teamline',
     size: 'large',
+    hue: -5,
     image: { src: '/images/projects/teamline.webp', width: 1600, height: 900 },
+    detail: { src: '/images/projects/teamline-detail.webp', width: 1185, height: 440 },
     blank: '#f8f9fc',
     crops: [
       { x: 892, y: 291, w: 370, h: 377, lift: 120, shape: 'card' },
@@ -46,7 +53,9 @@ export const projects = [
   {
     slug: 'pced',
     size: 'large',
+    hue: 5,
     image: { src: '/images/projects/pced.webp', width: 2160, height: 1215 },
+    detail: { src: '/images/projects/pced-detail.webp', width: 2160, height: 1013 },
     blank: '#4b4742',
     crops: [{ x: 192, y: 489, w: 351, h: 280, lift: 125, shape: 'card' }],
     links: { live: 'https://pced.vercel.app', code: null },
@@ -54,7 +63,9 @@ export const projects = [
   {
     slug: 'talentvault',
     size: 'small',
+    hue: 4,
     image: { src: '/images/projects/talentvault.webp', width: 2160, height: 1215 },
+    detail: { src: '/images/projects/talentvault-detail.webp', width: 2160, height: 1215 },
     blank: null,
     crops: [],
     links: {
@@ -65,7 +76,9 @@ export const projects = [
   {
     slug: 'pal-store',
     size: 'small',
+    hue: 4,
     image: { src: '/images/projects/pal-store.webp', width: 1600, height: 900 },
+    detail: { src: '/images/projects/pal-store-detail.webp', width: 1340, height: 560 },
     blank: null,
     crops: [],
     links: { live: null, code: null },
@@ -73,7 +86,9 @@ export const projects = [
   {
     slug: 'salla-coffee-demo',
     size: 'small',
+    hue: 4,
     image: { src: '/images/projects/demo-salla-store.webp', width: 1308, height: 512 },
+    detail: null,
     blank: null,
     crops: [],
     links: { live: null, code: null },

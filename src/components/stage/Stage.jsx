@@ -8,12 +8,10 @@ import { SCENES, cardPose, clamp, ease, mix, sceneAt, scrollForScene, smooth } f
 import Curtain, { FOLDS } from './Curtain';
 import StageCard from './StageCard';
 
-// Hue shift of the wall for each scene, around the main wine colour.
-const HUES = [0, 8, 14, -5, 5, 4];
 const STACKED = '(max-aspect-ratio: 1/1), (max-width: 640px)';
 
-function wallColours(scene) {
-  const hue = 8 + HUES[scene];
+function wallColours(shift, scene) {
+  const hue = 8 + shift;
   const dim = scene % 2 ? 0.03 : 0;
   const colour = (light, chroma) => `oklch(${light.toFixed(3)} ${chroma.toFixed(3)} ${hue})`;
   return {
@@ -201,8 +199,8 @@ export default function Stage({ lang, text, large, small, children }) {
   return (
     <section className="stage" ref={ref}>
       <div className="pin">
-        {HUES.map((_, i) => (
-          <div key={i} className="wall" style={wallColours(i)} aria-hidden="true" />
+        {[0, ...large.map((project) => project.hue), small[0].hue].map((hue, i) => (
+          <div key={i} className="wall" style={wallColours(hue, i)} aria-hidden="true" />
         ))}
         <div className="arch" data-centre="0.16" aria-hidden="true" />
         <div className="podium" data-centre="0.15" aria-hidden="true" />

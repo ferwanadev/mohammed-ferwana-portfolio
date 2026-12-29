@@ -1,17 +1,31 @@
-// Captures the public sites of three projects for the stage.
-// Usage: node scripts/capture-projects.mjs [slug ...]
+// Makes the project images: screenshots of the public sites, and close-ups cut
+// from screenshots that already exist.
+// Usage: node scripts/capture-projects.mjs [name ...]   (no name makes them all)
 import fs from 'node:fs';
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 
-const SITES = {
-  'saios-academy': 'https://academy.saios.space/ar',
-  pced: 'https://pced.vercel.app',
-  talentvault: 'https://simera-p3-web.vercel.app',
+const DIR = 'public/images/projects';
+const SAIOS = 'https://academy.saios.space/ar';
+const PCED = 'https://pced.vercel.app';
+const TALENTVAULT = 'https://simera-p3-web.vercel.app';
+
+// `top` is how far down the page the picture starts. `trim` cuts a fixed header off.
+const SHOTS = {
+  'saios-academy': { url: SAIOS, top: 0 },
+  pced: { url: PCED, top: 0 },
+  talentvault: { url: TALENTVAULT, top: 0 },
+  'pced-detail': { url: PCED, top: 1480, trim: 135 },
+  'talentvault-detail': { url: TALENTVAULT, top: 1050 },
+};
+const CLOSE_UPS = {
+  'sawn-detail': { from: 'sawn', left: 330, top: 155, width: 1250, height: 600 },
+  'teamline-detail': { from: 'teamline', left: 90, top: 262, width: 1185, height: 440 },
+  'pal-store-detail': { from: 'pal-store', left: 130, top: 222, width: 1340, height: 560 },
 };
 
 const wanted = process.argv.slice(2);
-const targets = Object.entries(SITES).filter(([slug]) => !wanted.length || wanted.includes(slug));
+const pick = (list) => Object.entries(list).filter(([name]) => !wanted.length || wanted.includes(name));
 const channels = fs.existsSync(chromium.executablePath()) ? [undefined] : ['chrome', 'msedge'];
 
 async function launch() {
@@ -26,22 +40,34 @@ async function launch() {
   throw lastError;
 }
 
-const browser = await launch();
-try {
-  await Promise.all(
-    targets.map(async ([slug, url]) => {
-      const page = await browser.newPage({
-        viewport: { width: 1440, height: 810 },
-        deviceScaleFactor: 1.5,
-      });
-      await page.goto(url, { waitUntil: 'load', timeout: 45000 });
-      await page.evaluate(() => document.fonts.ready);
-      await page.waitForTimeout(4000);
-      const file = `public/images/projects/${slug}.webp`;
-      const info = await sharp(await page.screenshot()).webp({ quality: 82 }).toFile(file);
-      console.log(`${file} ${info.width}x${info.height} ${Math.round(info.size / 1024)} KB`);
-    }),
-  );
-} finally {
-  await browser.close();
+async function save(name, image) {
+  const file = `${DIR}/${name}.webp`;
+  const info = await image.webp({ quality: 82 }).toFile(file);
+  console.log(`${file} ${info.width}x${info.height} ${Math.round(info.size / 1024)} KB`);
 }
+
+const shots = pick(SHOTS);
+if (shots.length) {
+  const browser = await launch();
+  try {
+    await Promise.all(
+      shots.map(async ([name, { url, top, trim = 0 }]) => {
+        const page = await browser.newPage({ viewport: { width: 1440, height: 810 }, deviceScaleFactor: 1.5 });
+        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+        await page.evaluate(() => document.fonts.ready);
+        // The sites load their content after the first paint.
+        await page.waitForFunction((y) => document.documentElement.scrollHeight >= y + innerHeight, top, { timeout: 30000 });
+        await page.evaluate((y) => window.scrollTo(0, y), top);
+        await page.waitForTimeout(5000);
+        const clip = { x: 0, y: trim, width: 1440, height: 810 - trim };
+        await save(name, sharp(await page.screenshot({ clip, timeout: 45000 })));
+      }),
+    );
+  } finally {
+    await browser.close();
+  }
+}
+
+await Promise.all(
+  pick(CLOSE_UPS).map(([name, { from, ...area }]) => save(name, sharp(`${DIR}/${from}.webp`).extract(area))),
+);

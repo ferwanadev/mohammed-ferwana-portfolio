@@ -35,6 +35,7 @@ export const en = {
         '1,248 automated tests passed on 11 Nov 2026.',
       ],
       alt: 'Sawn dashboard with the list of claims that need attention',
+      detailAlt: 'Close view of the claims list, with the status of each claim',
       note: 'Demo data shown.',
     },
     'saios-academy': {
@@ -51,6 +52,7 @@ export const en = {
         'Access is checked twice: by the user’s role, then by who owns the content.',
       ],
       alt: 'SAIOS Academy home page in Arabic',
+      detailAlt: null,
       note: null,
     },
     teamline: {
@@ -67,6 +69,7 @@ export const en = {
         'Two people cannot overwrite each other when they move the same task.',
       ],
       alt: 'TeamLine task board in Arabic',
+      detailAlt: 'Close view of the board, with tasks to do, in progress and done',
       note: null,
     },
     pced: {
@@ -79,6 +82,7 @@ export const en = {
       built: 'A website in two languages, a dashboard, and the system that connects them.',
       technical: ['Node.js, Express and MongoDB.'],
       alt: 'Home page of the Palestinian environmental organisation website',
+      detailAlt: 'The goals section of the website',
       note: null,
     },
     talentvault: {
@@ -94,6 +98,7 @@ export const en = {
         '96.3% of fields extracted correctly, with 830 automated tests.',
       ],
       alt: 'TalentVault home page',
+      detailAlt: 'How a CV and a LinkedIn file become one profile',
       note: null,
     },
     'pal-store': {
@@ -105,6 +110,7 @@ export const en = {
       built: 'An online marketplace where each seller has a store. It is our graduation project.',
       technical: ['Requirements analysis, database design and API design.'],
       alt: 'Palestinian Marketplace home page',
+      detailAlt: 'Close view of the marketplace home page',
       note: null,
     },
     'salla-coffee-demo': {
@@ -116,7 +122,8 @@ export const en = {
       built: 'A ready store on Salla with product pages, prices and packaging images.',
       technical: ['Built on the Salla platform.'],
       alt: 'Product section of the sample coffee store',
-      note: "This is a sample, not a client's store. The products and prices are for display only.",
+      detailAlt: null,
+      note: 'The products and prices are for display only.',
     },
   },
   me: {

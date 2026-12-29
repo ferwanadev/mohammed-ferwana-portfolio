@@ -57,5 +57,6 @@ test('Sawn is labelled as demo data and the Salla store as a sample', () => {
   for (const content of both) {
     assert.ok(content.projects.sawn.note);
     assert.ok(content.projects['salla-coffee-demo'].note);
+    assert.match(content.projects['salla-coffee-demo'].line, /sample|نموذج/);
   }
 });

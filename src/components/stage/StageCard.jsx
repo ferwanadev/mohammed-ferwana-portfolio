@@ -22,7 +22,7 @@ export default function StageCard({ project, index, alt, priority }) {
   const url = `url(${image.src})`;
 
   return (
-    <div className="card" data-index={index} style={{ '--i': index, '--row': index + 2 }}>
+    <div className="card" data-index={index} style={{ '--i': index, '--row': index + 2, aspectRatio: image.width / image.height }}>
       <div className="reflection" style={{ backgroundImage: url }} aria-hidden="true" />
       <div className="edge" aria-hidden="true" />
       <div className="rim" aria-hidden="true" />
@@ -36,6 +36,7 @@ export default function StageCard({ project, index, alt, priority }) {
           aria-hidden="true"
           style={{
             ...box(crop, image),
+            '--lift': `${crop.lift}px`,
             backgroundImage: url,
             backgroundSize: `${percent(image.width / crop.w)} ${percent(image.height / crop.h)}`,
             backgroundPosition: `${percent(crop.x / (image.width - crop.w))} ${percent(crop.y / (image.height - crop.h))}`,
