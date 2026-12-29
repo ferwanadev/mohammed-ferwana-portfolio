@@ -14,6 +14,8 @@ export const siteMetadata = {
   description: 'Backend engineer in Gaza building multi-tenant REST APIs with guarded state machines, tenant isolation and tested business rules.',
   siteUrl: SITE_URL,
   email: 'mohammedferwana2@gmail.com',
+  // Digits only, for wa.me links.
+  whatsapp: '972567551441',
   location: 'Gaza, Palestine',
   social: {
     linkedin: 'https://www.linkedin.com/in/mohammed-ferwana/',
