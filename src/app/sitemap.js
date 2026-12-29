@@ -1,16 +1,9 @@
 import { siteMetadata } from '@/data/siteMetadata';
-import { projects } from '@/data/projects';
-
-const staticRoutes = ['/', '/about', '/projects', '/experience', '/contact', '/services'];
+import { projects } from '@/data/work.mjs';
+import { LANGS, pathFor } from '@/lib/site.mjs';
 
 export default function sitemap() {
-  // Same filter as generateStaticParams in projects/[slug]/page.js, so the
-  // sitemap never lists a case study that returns 404.
-  const caseStudies = projects
-    .filter((project) => project.tier === 1 && project.slug)
-    .map((project) => `/projects/${project.slug}`);
-
-  return [...staticRoutes, ...caseStudies].map((route) => ({
-    url: route === '/' ? siteMetadata.siteUrl : `${siteMetadata.siteUrl}${route}`,
+  return LANGS.flatMap((lang) => [pathFor(lang), ...projects.map(({ slug }) => pathFor(lang, slug))]).map((path) => ({
+    url: path === '/' ? siteMetadata.siteUrl : `${siteMetadata.siteUrl}${path}`,
   }));
 }

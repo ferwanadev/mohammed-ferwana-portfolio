@@ -32,5 +32,4 @@ export const siteMetadata = {
     stackoverflow: 'https://stackoverflow.com/users/28443669/mohammed-ferwana',
   },
   ogImage: '/opengraph-image',
-  formspreeKey: process.env.NEXT_PUBLIC_FORMSPREE_KEY || 'myewyldg',
 };
