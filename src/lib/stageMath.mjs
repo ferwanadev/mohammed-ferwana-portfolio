@@ -1,6 +1,10 @@
 // Pure math for the stage. Nothing here touches the page, so it can be tested.
 // Scenes: 0 opening, 1 to 4 the large projects, 5 the small projects.
 export const SCENES = 6;
+/** Share of each scene's scroll in which nothing moves. */
+export const REST = 0.28;
+/** How fast the picture follows the scroll. See ease(). */
+export const FOLLOW = 15;
 
 const LAST = SCENES - 1;
 const STEPS = 5.95;
@@ -22,7 +26,7 @@ export function sceneAt(progress) {
   const raw = clamp(progress) * STEPS;
   const base = Math.floor(raw);
   return {
-    scene: Math.min(LAST, base + smooth(span(raw - base, 0.5, 1))),
+    scene: Math.min(LAST, base + smooth(span(raw - base, REST, 1))),
     exit: smooth(span(raw, CLOSE_START, CLOSE_END)),
   };
 }

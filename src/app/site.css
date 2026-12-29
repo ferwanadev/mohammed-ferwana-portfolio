@@ -475,7 +475,7 @@ html:not(.live) .trio ul {
 
 /* Moving stage */
 .live .stage {
-  height: 800vh;
+  height: 460vh;
 }
 
 .live .pin {

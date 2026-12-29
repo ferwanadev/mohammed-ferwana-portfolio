@@ -189,6 +189,33 @@ test('the curtain closes after the last scene', async ({ page }) => {
   expect(await curtainWidth(page)).toBeGreaterThan(600);
 });
 
+test('one scene takes at most five wheel steps', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 810 });
+  await page.goto('/ar');
+  await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
+  const step = await page.evaluate(() => (document.querySelector('.stage').offsetHeight - document.querySelector('.pin').clientHeight) / 5.95);
+  expect(step).toBeLessThanOrEqual(500);
+});
+
+test('the stage says which scene is on show, and hidden screens stay fully hidden', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 810 });
+  await page.addInitScript(() => sessionStorage.setItem('curtain-seen', '1'));
+  await page.goto('/ar');
+  await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
+  for (const scene of [5, 1, 3, 5, 2, 4, 3]) {
+    await goToScene(page, scene);
+    await expect(page.locator('.stage')).toHaveAttribute('data-scene', String(scene));
+    const leaks = await page.evaluate(() =>
+      [...document.querySelectorAll('.card')]
+        .filter((card) => getComputedStyle(card).visibility === 'hidden')
+        .flatMap((card) => [...card.querySelectorAll('*')])
+        .filter((el) => getComputedStyle(el).visibility === 'visible')
+        .map((el) => el.className),
+    );
+    expect(leaks, `scene ${scene}`).toEqual([]);
+  }
+});
+
 test('the language link opens the same page in the other language', async ({ page }) => {
   await page.goto('/');
   await page.locator('.site-header a[lang="ar"]').click();
@@ -201,7 +228,7 @@ test('the side curtains always reach the edge of the window', async ({ page }) =
   await page.addInitScript(() => sessionStorage.setItem('curtain-seen', '1'));
   await page.goto('/ar');
   await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
-  // The folds sway, so watch them for a few seconds.
+  // Watch them for a few seconds, through the first frames and after.
   const gap = await page.evaluate(async () => {
     const edge = (side) => document.querySelector(`.fold.${side}`).getBoundingClientRect();
     let worst = 0;

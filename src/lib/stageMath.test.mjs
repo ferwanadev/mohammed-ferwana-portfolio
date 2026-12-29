@@ -44,3 +44,8 @@ test('easing covers the same distance in the same time at 60 and 15 frames a sec
   assert.ok(Math.abs(left(60) - left(15)) < 1e-9);
   assert.ok(left(60) < 0.001);
 });
+
+test('a scene rests for a short stretch of scroll, then moves', () => {
+  assert.equal(sceneAt(0.27 / 5.95).scene, 0);
+  assert.ok(sceneAt(0.3 / 5.95).scene > 0);
+});

@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { pathFor } from '@/lib/site.mjs';
-import { SCENES, cardPose, clamp, ease, mix, sceneAt, scrollForScene, smooth } from '@/lib/stageMath.mjs';
+import { FOLLOW, SCENES, cardPose, clamp, ease, mix, sceneAt, scrollForScene, smooth } from '@/lib/stageMath.mjs';
 import Curtain, { FOLDS } from './Curtain';
 import StageCard from './StageCard';
 
@@ -48,22 +48,23 @@ function startStage(stage) {
   let progress = null;
   let previous = started;
   let frame = 0;
+  // What is on the page now, so it is only written again when it changes.
+  let hung = '';
+  let shownScene = null;
 
   const goal = () => {
     const rect = stage.getBoundingClientRect();
     return clamp(-rect.top / (rect.height - pin.clientHeight));
   };
 
-  function hang(gap, time, width) {
+  function hang(gap, width) {
     const rest = width < 641 ? 14 : Math.max(24, width * 0.047);
     const step = mix(rest, width / 2 + 8, gap) / FOLDS;
     const full = width * 0.05 + 34;
     folds.forEach((fold, n) => {
       const i = n % FOLDS;
       const right = n >= FOLDS;
-      // The outer fold stays still, so the stage never shows past the curtain.
-      const sway = i && Math.sin(time * 0.9 + i * 0.7 + (right ? 2 : 0)) * (1.6 + gap * 2.5);
-      const x = right ? width - (i + 1.55) * step + sway : i * step + sway;
+      const x = right ? width - (i + 1.55) * step : i * step;
       fold.style.transform = `translate3d(${x}px,0,0) scaleX(${(step * 1.55) / full})`;
     });
   }
@@ -73,7 +74,7 @@ function startStage(stage) {
     const passed = Math.max(0, now - previous) / 1000;
     previous = now;
     const target = goal();
-    progress = progress === null || Math.abs(target - progress) < 0.0004 ? target : mix(progress, target, ease(passed, 9));
+    progress = progress === null || Math.abs(target - progress) < 0.0004 ? target : mix(progress, target, ease(passed, FOLLOW));
     pointer.x = mix(pointer.x, pointer.goalX, ease(passed, 3.7));
     pointer.y = mix(pointer.y, pointer.goalY, ease(passed, 3.7));
 
@@ -100,7 +101,9 @@ function startStage(stage) {
       el.style.opacity = el === arch || stacked ? 1 - small : 1;
     });
     // The opening belongs to CSS, so the script leaves the folds alone until it ends.
-    if (!document.documentElement.classList.contains('intro')) hang(exit, time, width);
+    const folding = document.documentElement.classList.contains('intro') ? '' : `${exit} ${width}`;
+    if (folding && folding !== hung) hang(exit, width);
+    hung = folding;
 
     cards.forEach(({ el, shade, gaps, parts }, index) => {
       const pose = cardPose({ index, scene, width, height, stacked });
@@ -137,7 +140,11 @@ function startStage(stage) {
     });
 
     const near = Math.round(scene);
-    buttons.forEach((button, i) => button.setAttribute('aria-current', near === i + 1));
+    if (near !== shownScene) {
+      shownScene = near;
+      stage.dataset.scene = near;
+      buttons.forEach((button, i) => button.setAttribute('aria-current', near === i + 1));
+    }
   }
 
   const goTo = (scene, behavior) =>
