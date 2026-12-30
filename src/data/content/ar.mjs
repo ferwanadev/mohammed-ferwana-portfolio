@@ -16,6 +16,8 @@ export const ar = {
     home: 'مرحبًا محمد، لدي فكرة مشروع.',
     project: 'مرحبًا محمد، شاهدت {name} وأريد نظامًا مثله.',
     want: 'مرحبًا محمد، أريد {name}.',
+    // A project that a message names differently from its page title.
+    names: { pced: 'موقع الهيئة الأهلية' },
   },
   stage: { index: 'الأعمال', open: 'شاهد المشروع', more: 'أعمال أخرى' },
   projects: {

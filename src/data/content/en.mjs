@@ -18,6 +18,8 @@ export const en = {
     home: 'Hi Mohammed, I have an idea for a project.',
     project: 'Hi Mohammed, I saw {name} and I want something like it.',
     want: 'Hi Mohammed, I want {name}.',
+    // A project that a message names differently from its page title.
+    names: { pced: 'the PCED website' },
   },
   stage: { index: 'Projects', open: 'See the project', more: 'More of my work' },
   projects: {

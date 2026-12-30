@@ -386,6 +386,45 @@
   color: #ffe3d3;
 }
 
+/* The WhatsApp button that follows the visitor. Hidden means out of reach too. */
+.follow.button {
+  position: fixed;
+  z-index: 15;
+  inset-inline-start: max(20px, calc(4.7vw + 16px));
+  bottom: 20px;
+  gap: 10px;
+  min-height: 54px;
+  padding-inline: 22px;
+  font-size: 18px;
+  translate: 0 140%;
+  visibility: hidden;
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0.35s,
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.follow.button.on {
+  translate: none;
+  visibility: visible;
+}
+
+.follow.button.dark {
+  background: var(--wine);
+  color: var(--cream);
+}
+
+.follow svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Room under the last links, so the button never sits on them. */
+body:has(.follow) .site-footer {
+  padding-block-end: 90px;
+}
+
 @media (max-width: 1080px) {
   .services li,
   .services li:is(.w2, .w3) {
@@ -434,6 +473,25 @@
 
   .start h2 {
     position: static;
+  }
+}
+
+/* Phones and tall windows: the button sits in the middle, and the stage makes room. */
+@media (max-aspect-ratio: 1/1), (max-width: 640px) {
+  .follow.button {
+    inset-inline: 0;
+    margin-inline: auto;
+    width: max-content;
+    bottom: 14px;
+    min-height: 50px;
+  }
+
+  .live .words:not(.hero) {
+    bottom: 84px;
+  }
+
+  .live .trio {
+    inset-block-end: 78px;
   }
 }
 

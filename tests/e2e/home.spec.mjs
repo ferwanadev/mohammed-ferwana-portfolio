@@ -9,8 +9,102 @@ const STEPS = {
   en: ['Tell me your idea', 'See the first screen', 'Try each part, then pay for it', 'Everything in your name'],
 };
 
+
+const NAMES = {
+  ar: { 1: 'سايوس أكاديمي', 3: 'تيم لاين', 4: 'موقع الهيئة الأهلية' },
+  en: { 1: 'SAIOS Academy', 3: 'TeamLine', 4: 'the PCED website' },
+};
+
+/** Opens the home page without the once-per-visit opening, with the stage ready. */
+async function openHome(page, path) {
+  await page.addInitScript(() => sessionStorage.setItem('curtain-seen', '1'));
+  await page.goto(path);
+  await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
+}
+
+async function goToScene(page, scene) {
+  await page.evaluate((index) => {
+    const stage = document.querySelector('.stage');
+    const room = stage.offsetHeight - document.querySelector('.pin').clientHeight;
+    scrollTo({ top: stage.offsetTop + ((index + 0.2) / 5.95) * room, behavior: 'instant' });
+  }, scene);
+  await expect(page.locator('.stage')).toHaveAttribute('data-scene', String(scene));
+  await expect.poll(() => page.locator(`[data-scene-holder="${scene}"]`).evaluate((el) => Number(getComputedStyle(el).opacity))).toBe(1);
+}
+
+const show = (page, selector, block = 'center') =>
+  page.locator(selector).evaluate((el, at) => el.scrollIntoView({ block: at, behavior: 'instant' }), block);
+
 for (const lang of LANGS) {
   const path = pathFor(lang);
+
+  test(`${path} keeps the WhatsApp button at hand, but not where other buttons are`, async ({ page }) => {
+    await openHome(page, path);
+    const follow = page.locator('.follow');
+    const focusable = () => follow.evaluate((el) => {
+      el.focus({ preventScroll: true });
+      return document.activeElement === el;
+    });
+    await expect(follow).toBeHidden();
+    expect(await focusable()).toBe(false);
+
+    for (let scene = 1; scene <= 5; scene += 1) {
+      await goToScene(page, scene);
+      await expect(follow, `scene ${scene}`).toBeVisible();
+      if (NAMES[lang][scene]) await expect(follow).toHaveAttribute('href', new RegExp(encodeURIComponent(NAMES[lang][scene])));
+    }
+    expect(decodeURIComponent(await follow.getAttribute('href'))).toContain(content[lang].whatsapp.home);
+
+    await show(page, '.services ul', 'start');
+    await expect(follow).toBeHidden();
+    expect(await focusable()).toBe(false);
+
+    for (const selector of ['.start ol', '.me img']) {
+      await show(page, selector);
+      await expect(follow, selector).toBeVisible();
+      await expect(follow).toHaveAttribute('href', new RegExp(encodeURIComponent(content[lang].whatsapp.home)));
+    }
+
+    await show(page, '#talk .button');
+    await expect(follow).toBeHidden();
+  });
+
+  for (const [width, height] of [[390, 844], [1440, 810]]) {
+    test(`${path} the WhatsApp button covers no link or button of the stage at ${width} wide`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await openHome(page, path);
+      for (let scene = 1; scene <= 5; scene += 1) {
+        await goToScene(page, scene);
+        await expect(page.locator('.follow')).toBeVisible();
+        const covered = () => page.evaluate(() => {
+          const b = document.querySelector('.follow').getBoundingClientRect();
+          const seen = (el) => {
+            for (let node = el; node; node = node.parentElement) if (Number(getComputedStyle(node).opacity) < 0.5) return false;
+            return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+          };
+          return [...document.querySelectorAll('.stage a, .stage button')]
+            .filter(seen)
+            .filter((el) => {
+              const r = el.getBoundingClientRect();
+              return b.left < r.right && r.left < b.right && b.top < r.bottom && r.top < b.bottom;
+            })
+            .map((el) => el.textContent.trim().slice(0, 30));
+        });
+        // The button slides in, so give it a moment to settle.
+        await page.waitForTimeout(500);
+        expect(await covered(), `scene ${scene}`).toEqual([]);
+      }
+    });
+  }
+
+  test(`${path} has no following button without JavaScript`, async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(path);
+    await expect(page.locator('.follow')).toHaveCount(1);
+    await expect(page.locator('.follow')).toBeHidden();
+    await context.close();
+  });
 
   test(`${path} offers four services, each with one request link and its proof`, async ({ page }) => {
     await page.goto(path);

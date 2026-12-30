@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Stage from '@/components/stage/Stage';
+import { siteMetadata } from '@/data/siteMetadata';
 import WhatsAppButton from '@/components/shared/WhatsAppButton';
+import FollowButton from './FollowButton';
 import Services from './Services';
 import Start from './Start';
 import { getContent } from '@/data/content';
@@ -8,15 +10,23 @@ import { projects } from '@/data/work.mjs';
 
 export default function HomePage({ lang }) {
   const content = getContent(lang);
-  const { hero, me, end } = content;
+  const { hero, me, end, whatsapp } = content;
   const withText = projects.map((project) => ({ ...project, text: content.projects[project.slug] }));
+
+  const large = withText.filter((project) => project.size === 'large');
+  // One message for each scene of the stage: the first and the last are general.
+  const messages = [
+    whatsapp.home,
+    ...large.map(({ slug, text }) => whatsapp.project.replace('{name}', whatsapp.names[slug] ?? text.name)),
+    whatsapp.home,
+  ];
 
   return (
     <>
       <Stage
         lang={lang}
         text={content.stage}
-        large={withText.filter((project) => project.size === 'large')}
+        large={large}
         small={withText.filter((project) => project.size === 'small')}
       >
         <h1>
@@ -48,6 +58,8 @@ export default function HomePage({ lang }) {
         <p>{end.text}</p>
         <WhatsAppButton lang={lang} />
       </section>
+
+      <FollowButton number={siteMetadata.whatsapp} label={whatsapp.button} home={whatsapp.home} messages={messages} />
     </>
   );
 }
