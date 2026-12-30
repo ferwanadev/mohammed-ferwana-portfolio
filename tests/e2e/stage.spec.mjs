@@ -192,6 +192,21 @@ test('the opening plays once per visit and is over within four seconds', async (
   await expect(pieces(page)).toHaveCount(0);
 });
 
+test('the SAIOS picture is whole within a second of the opening starting', async ({ page }) => {
+  await page.addInitScript(() => {
+    new MutationObserver((_, observer) => {
+      const face = document.querySelector('.stage[data-opening] .card[data-index="0"] .face');
+      if (!face) return;
+      observer.disconnect();
+      window.faceWholeAfter = Math.max(
+        ...face.getAnimations().map((a) => a.effect.getComputedTiming().endTime / a.playbackRate),
+      );
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-opening'] });
+  });
+  await page.goto('/ar');
+  await expect.poll(() => page.evaluate(() => window.faceWholeAfter)).toBeLessThanOrEqual(1000);
+});
+
 const ACTIONS = {
   wheel: (page) => page.mouse.wheel(0, 40),
   key: (page) => page.keyboard.press('Shift'),

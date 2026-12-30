@@ -742,7 +742,7 @@ html:not(.live) .trio ul {
 }
 
 .intro .stage-index {
-  animation: opening-appear 0.8s 1.76s linear both;
+  animation: opening-appear 0.6s 0.9s linear both;
 }
 
 @keyframes opening-hidden {
@@ -824,7 +824,7 @@ html:not(.live) .trio ul {
   position: absolute;
   inset: -20% 0;
   background: linear-gradient(105deg, transparent 38%, rgba(255, 238, 214, 0.85) 50%, transparent 62%);
-  animation: opening-sweep 0.8s 1.65s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: opening-sweep 0.4s 0.83s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 @keyframes opening-sweep {

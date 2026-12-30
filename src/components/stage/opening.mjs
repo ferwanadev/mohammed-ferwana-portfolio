@@ -8,6 +8,11 @@ const FLAT = 'rotateY(0deg) rotateX(0deg) scale(1)';
 const PICTURE_WAIT = 1200;
 const PIECES_LAND = 2060;
 const END = 3110;
+/**
+ * The show runs at twice the pace the timings here are written in, so the SAIOS
+ * picture is whole within a second. It is the largest thing on the first screen.
+ */
+const SPEED = 2;
 
 const percent = (value) => `${value * 100}%`;
 
@@ -106,7 +111,7 @@ export function playOpening(stage, { flip, stacked, onEnd }) {
     });
     added.push(...tiles, add(card, 'opening-sweep'));
     // Once they have landed, the real screen is there in their place.
-    timers.push(setTimeout(() => [...tiles, base].forEach((el) => { el.hidden = true; }), PIECES_LAND));
+    timers.push(setTimeout(() => [...tiles, base].forEach((el) => { el.hidden = true; }), PIECES_LAND / SPEED));
 
     others.forEach((el, i) => {
       from(el, `translate3d(${flip * (330 + i * 220) * k}px,0,-40px)`, { duration: 1000, delay: 1800 + i * 110 });
@@ -115,8 +120,9 @@ export function playOpening(stage, { flip, stacked, onEnd }) {
     from(card, 'translate3d(0,0,-160px) rotateY(-14deg)', { duration: 2600, easing: SOFT });
 
     // From here the animations hold the start of the show, not the style sheet.
+    animations.forEach((animation) => { animation.playbackRate = SPEED; });
     stage.dataset.opening = '';
-    timers.push(setTimeout(stop, END));
+    timers.push(setTimeout(stop, END / SPEED));
   }
 
   // Someone who has already moved down the page does not want a show.
