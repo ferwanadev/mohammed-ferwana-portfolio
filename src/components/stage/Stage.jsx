@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { pathFor } from '@/lib/site.mjs';
 import { FOLLOW, SCENES, cardPose, clamp, ease, mix, sceneAt, scrollForScene, smooth } from '@/lib/stageMath.mjs';
 import Curtain, { FOLDS } from './Curtain';
-import { playOpening } from './opening.mjs';
 import StageCard from './StageCard';
 
 const STACKED = '(max-aspect-ratio: 1/1), (max-width: 640px)';
@@ -177,18 +176,8 @@ function startStage(stage) {
     cancelAnimationFrame(frame);
     if (entry.isIntersecting) frame = requestAnimationFrame(draw);
   });
-  const root = document.documentElement;
-  // In development React mounts twice, and the second mount must still find `intro`.
-  let remounting = false;
-  const stopOpening = root.classList.contains('intro')
-    ? playOpening(stage, {
-        flip,
-        stacked: stackedQuery.matches,
-        onEnd: () => {
-          if (!remounting) root.classList.remove('intro');
-        },
-      })
-    : null;
+  const endIntro = () => document.documentElement.classList.remove('intro');
+  const introTimer = setTimeout(endIntro, 2100);
 
   observer.observe(stage);
   window.addEventListener('pointermove', onPointer, { passive: true });
@@ -199,8 +188,7 @@ function startStage(stage) {
   return () => {
     observer.disconnect();
     cancelAnimationFrame(frame);
-    remounting = stage.isConnected;
-    stopOpening?.();
+    clearTimeout(introTimer);
     window.removeEventListener('pointermove', onPointer);
     stage.removeEventListener('click', onClick);
     stage.removeEventListener('focusin', onFocus);
