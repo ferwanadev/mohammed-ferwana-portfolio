@@ -141,7 +141,8 @@ for (const { path, lang, dir, prefix, headline } of HOMES) {
     test(`${path} has no accessibility violations with motion set to ${reducedMotion}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion });
       await page.goto(path);
-      await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 4000 });
+      // Only a wait for the opening to be over; how long it lasts has its own test.
+      await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 8000 });
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
     });
@@ -150,6 +151,8 @@ for (const { path, lang, dir, prefix, headline } of HOMES) {
   test(`${path} opened at #talk is not behind the curtain`, async ({ page }) => {
     await page.goto(`${path}#talk`);
     await page.waitForTimeout(600);
+    await expect(page.locator('html')).not.toHaveClass(/intro/);
+    await expect(page.locator('[class*="opening-"]')).toHaveCount(0);
     const button = page.locator('#talk .button');
     await expect(button).toBeInViewport();
     expect(await isOnTop(button)).toBe(true);
@@ -168,14 +171,65 @@ for (const { path, lang, dir, prefix, headline } of HOMES) {
   });
 }
 
-test('the opening curtain plays once per visit and opens within two seconds', async ({ page }) => {
+const pieces = (page) => page.locator('[class*="opening-"]');
+
+test('the opening plays once per visit and is over within four seconds', async ({ page }) => {
   await page.goto('/ar');
+  await expect(page.locator('.opening-tile')).toHaveCount(17);
   expect(await page.evaluate(() => sessionStorage.getItem('curtain-seen'))).toBe('1');
   await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 4000 });
+  await expect(pieces(page)).toHaveCount(0);
   expect(await curtainWidth(page)).toBeLessThan(120);
   await page.reload();
+  await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
   await expect(page.locator('html')).not.toHaveClass(/intro/);
+  await expect(pieces(page)).toHaveCount(0);
   expect(await curtainWidth(page)).toBeLessThan(120);
+  await page.goto('/ar/projects/saios-academy');
+  await page.goBack();
+  await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
+  await expect(page.locator('html')).not.toHaveClass(/intro/);
+  await expect(pieces(page)).toHaveCount(0);
+});
+
+const ACTIONS = {
+  wheel: (page) => page.mouse.wheel(0, 40),
+  key: (page) => page.keyboard.press('Shift'),
+  touch: (page) => page.locator('.pin').dispatchEvent('touchstart'),
+};
+
+for (const [name, act] of Object.entries(ACTIONS)) {
+  test(`a ${name} ends the opening at once`, async ({ page }) => {
+    await page.goto('/ar');
+    await expect(page.locator('.opening-tile')).toHaveCount(17);
+    await act(page);
+    await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 300 });
+    await expect(pieces(page)).toHaveCount(0, { timeout: 300 });
+  });
+}
+
+for (const [name, handle] of [
+  ['blocked', (route) => route.abort()],
+  ['slow', async (route) => {
+    await new Promise((done) => setTimeout(done, 5000));
+    await route.continue();
+  }],
+]) {
+  test(`with the SAIOS picture ${name} the page appears without the opening`, async ({ page }) => {
+    await page.route('**/images/projects/saios-academy.webp', handle);
+    await page.goto('/ar', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 3000 });
+    await expect(page.locator('h1')).toHaveCSS('opacity', '1');
+    await expect(pieces(page)).toHaveCount(0);
+  });
+}
+
+test('reduced motion never starts the opening', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/ar');
+  await expect(page.locator('html')).not.toHaveClass(/intro/);
+  await expect(pieces(page)).toHaveCount(0);
+  await expect(page.locator('.card .face').first()).toHaveCSS('opacity', '1');
 });
 
 test('the curtain closes after the last scene', async ({ page }) => {

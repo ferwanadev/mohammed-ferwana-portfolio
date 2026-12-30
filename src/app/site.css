@@ -681,12 +681,10 @@ html:not(.live) .trio ul {
 }
 
 .fold.left {
-  --closed: calc(var(--i) * 5vw);
   --open: calc(var(--i) * 0.47vw);
 }
 
 .fold.right {
-  --closed: calc(100vw - (var(--i) + 1) * 5vw - 34px);
   --open: calc(100vw - (var(--i) + 1.55) * 0.47vw);
 }
 
@@ -694,17 +692,148 @@ html:not(.live) .trio ul {
   transform: translateX(var(--open)) scaleX(0.1);
 }
 
-.intro .fold {
-  animation: curtain-open 1.7s 0.25s cubic-bezier(0.45, 0, 0.2, 1) both;
+/* The opening, once per visit. The words arrive by CSS alone. opening.mjs brings
+   the SAIOS screen together; until it starts, the stage waits in the dark. */
+.intro .pin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #0b0206;
+  pointer-events: none;
+  opacity: 0;
 }
 
-@keyframes curtain-open {
+.intro .stage:not([data-opening]) .pin::after {
+  opacity: 0.94;
+}
+
+.intro .stage:not([data-opening]) :is(.curtain, .card:not([data-index="0"]), .card[data-index="0"] :is(.face, .reflection)) {
+  opacity: 0;
+}
+
+/* The script writes these inline on every frame, which only an animation can overrule. */
+.intro .stage:not([data-opening]) .card[data-index="0"] :is(.part, .gap) {
+  animation: opening-hidden 8s both;
+}
+
+.intro .card[data-index="0"] :is(.rim, .edge) {
+  animation: opening-appear 0.42s 0.04s linear both;
+}
+
+.intro .words.hero h1 span {
+  animation: opening-line 0.9s 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro .words.hero h1 span + span {
+  animation-delay: 0.37s;
+}
+
+.intro .words.hero p {
+  animation: opening-rise 0.7s 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro .words.hero .button {
+  animation: opening-rise 0.7s 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro .site-header {
+  animation: opening-appear 0.8s 0.76s linear both;
+}
+
+.intro .stage-index {
+  animation: opening-appear 0.8s 1.76s linear both;
+}
+
+@keyframes opening-hidden {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes opening-appear {
   from {
-    transform: translateX(var(--closed)) scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes opening-line {
+  from {
+    opacity: 0;
+    translate: 0 60%;
+    clip-path: inset(0 0 100% 0);
   }
 
   to {
-    transform: translateX(var(--open)) scaleX(0.1);
+    clip-path: inset(-20% -10% -30% -10%);
+  }
+}
+
+@keyframes opening-rise {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+
+.opening-base,
+.opening-tile,
+.opening-sweep {
+  position: absolute;
+}
+
+.opening-base {
+  inset: 0;
+  border-radius: 12px;
+  background: radial-gradient(70% 80% at 28% 45%, #14240f, #0a0d0b 60%);
+}
+
+.opening-tile {
+  background-color: #0a0d0b;
+  background-repeat: no-repeat;
+  box-shadow:
+    0 0 0 1px rgba(160, 220, 110, 0.22),
+    0 16px 34px rgba(4, 0, 3, 0.5);
+  will-change: transform, opacity;
+}
+
+.opening-tile.star {
+  box-shadow:
+    0 0 0 2px rgba(150, 220, 90, 0.45),
+    0 0 70px rgba(122, 201, 67, 0.4);
+}
+
+.opening-base[hidden],
+.opening-tile[hidden] {
+  display: none;
+}
+
+/* A light passes over the finished screen. */
+.opening-sweep {
+  inset: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  opacity: 0.38;
+  pointer-events: none;
+  transform: translateZ(2px);
+}
+
+.opening-sweep::before {
+  content: "";
+  position: absolute;
+  inset: -20% 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 238, 214, 0.85) 50%, transparent 62%);
+  animation: opening-sweep 0.8s 1.65s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes opening-sweep {
+  from {
+    transform: translateX(110%);
+  }
+
+  to {
+    transform: translateX(-110%);
   }
 }
 
