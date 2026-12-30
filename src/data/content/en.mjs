@@ -4,7 +4,7 @@ export const en = {
     title: 'Mohammed Ferwana (ferwanadev) | Backend Engineer',
     description:
       'Mohammed Ferwana, software engineer. I build management systems and web apps, from the first idea to launch.',
-    shareAlt: 'Mohammed Ferwana. Systems that suit your business.',
+    shareAlt: 'Mohammed Ferwana. Your system, ready in weeks.',
   },
   header: { skip: 'Skip to main content', home: 'Mohammed Ferwana', otherLanguage: 'العربية' },
   hero: {
