@@ -322,6 +322,70 @@
   }
 }
 
+/* How we start: the promise holds its place while the four steps pass. */
+.start {
+  background: radial-gradient(70% 90% at 78% 40%, var(--wine-mid), var(--wine) 75%);
+}
+
+[dir="ltr"] .start {
+  background: radial-gradient(70% 90% at 22% 40%, var(--wine-mid), var(--wine) 75%);
+}
+
+.start .wrap {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 40px 80px;
+  align-items: start;
+  padding-block: 130px;
+}
+
+.start h2 {
+  position: sticky;
+  top: 120px;
+  font-size: clamp(46px, 6.4vw, 100px);
+  line-height: 1.2;
+}
+
+.start h2 span {
+  display: block;
+}
+
+.start ol {
+  counter-reset: step;
+}
+
+.start li {
+  display: grid;
+  grid-template-columns: 1.9em 1fr;
+  padding-block: 30px;
+  border-block-start: 2px solid rgba(255, 199, 166, 0.32);
+  counter-increment: step;
+}
+
+.start li:first-child {
+  border: 0;
+  padding-block-start: 12px;
+}
+
+.start li::before {
+  content: counter(step);
+  grid-row: span 2;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--button);
+}
+
+.start h3 {
+  font-size: clamp(27px, 2.8vw, 40px);
+}
+
+.start li p {
+  margin-block-start: 6px;
+  font-size: 21px;
+  color: #ffe3d3;
+}
+
 @media (max-width: 1080px) {
   .services li,
   .services li:is(.w2, .w3) {
@@ -361,6 +425,15 @@
     height: 74vw;
     max-height: 440px;
     flex: none;
+  }
+
+  .start .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 76px;
+  }
+
+  .start h2 {
+    position: static;
   }
 }
 

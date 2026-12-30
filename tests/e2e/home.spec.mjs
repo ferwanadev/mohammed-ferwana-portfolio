@@ -4,6 +4,10 @@ import { en } from '../../src/data/content/en.mjs';
 import { LANGS, pathFor } from '../../src/lib/site.mjs';
 
 const content = { en, ar };
+const STEPS = {
+  ar: ['احكِ لي فكرتك', 'ترى أول شاشة من نظامك', 'تجرّب كل جزء، ثم تدفع ثمنه', 'كل شيء باسمك'],
+  en: ['Tell me your idea', 'See the first screen', 'Try each part, then pay for it', 'Everything in your name'],
+};
 
 for (const lang of LANGS) {
   const path = pathFor(lang);
@@ -45,6 +49,13 @@ for (const lang of LANGS) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     });
   }
+
+  test(`${path} promises a sample before payment, between the services and the portrait`, async ({ page }) => {
+    await page.goto(path);
+    const sections = await page.locator('main > section').evaluateAll((els) => els.map((el) => el.classList[0]));
+    expect(sections).toEqual(['stage', 'services', 'start', 'me', 'finale']);
+    await expect(page.locator('.start ol > li h3')).toHaveText(STEPS[lang]);
+  });
 
   test(`${path} shows every service with JavaScript off`, async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });

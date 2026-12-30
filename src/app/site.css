@@ -902,8 +902,7 @@ html:not(.live) .trio ul {
 }
 
 /* Lower sections */
-.me,
-.steps {
+.me {
   background: var(--pale);
   color: var(--wine);
 }
@@ -933,33 +932,6 @@ html:not(.live) .trio ul {
   max-width: 28em;
   margin-block-start: 18px;
   font-size: 24px;
-}
-
-.steps {
-  padding-block: 20px 150px;
-}
-
-.steps ol {
-  margin-block-start: 40px;
-  counter-reset: step;
-}
-
-.steps li {
-  display: grid;
-  grid-template-columns: 1.6em 1fr;
-  align-items: baseline;
-  padding-block: 26px;
-  border-block-start: 2px solid rgba(20, 16, 30, 0.2);
-  font-size: clamp(26px, 3.7vw, 56px);
-  font-weight: 700;
-  line-height: 1.4;
-  counter-increment: step;
-}
-
-.steps li::before {
-  content: counter(step);
-  font-weight: 700;
-  color: var(--mark);
 }
 
 .finale {
@@ -1031,10 +1003,6 @@ html:not(.live) .trio ul {
 
   .me img {
     outline-offset: 7px;
-  }
-
-  .steps {
-    padding-block-end: 100px;
   }
 
   :is(.finale, .show)::before,

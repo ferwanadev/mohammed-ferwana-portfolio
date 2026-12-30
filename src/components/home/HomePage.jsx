@@ -2,12 +2,13 @@ import Image from 'next/image';
 import Stage from '@/components/stage/Stage';
 import WhatsAppButton from '@/components/shared/WhatsAppButton';
 import Services from './Services';
+import Start from './Start';
 import { getContent } from '@/data/content';
 import { projects } from '@/data/work.mjs';
 
 export default function HomePage({ lang }) {
   const content = getContent(lang);
-  const { hero, me, steps, end } = content;
+  const { hero, me, end } = content;
   const withText = projects.map((project) => ({ ...project, text: content.projects[project.slug] }));
 
   return (
@@ -29,6 +30,8 @@ export default function HomePage({ lang }) {
 
       <Services lang={lang} />
 
+      <Start lang={lang} />
+
       <section className="me">
         <div className="wrap">
           <div>
@@ -36,17 +39,6 @@ export default function HomePage({ lang }) {
             <p>{me.text}</p>
           </div>
           <Image src="/images/portrait-cut.webp" width={640} height={800} sizes="(max-width: 860px) 88vw, 460px" alt={me.alt} />
-        </div>
-      </section>
-
-      <section className="steps">
-        <div className="wrap">
-          <h2>{steps.title}</h2>
-          <ol>
-            {steps.items.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
         </div>
       </section>
 

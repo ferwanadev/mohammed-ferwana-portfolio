@@ -183,11 +183,13 @@ export const en = {
     alt: 'Mohammed Ferwana',
   },
   steps: {
-    title: 'How we start',
+    // Each line break is a line of the headline.
+    title: "Don't pay\nuntil you see it.",
     items: [
-      'You send me your idea and who will use it.',
-      'You get the price and duration in writing before any payment.',
-      'You receive your system and pay the rest.',
+      { name: 'Tell me your idea', text: 'One WhatsApp message is enough: what you want and who will use it.' },
+      { name: 'See the first screen', text: 'You get a sample of it, with the price and time in writing. You have paid nothing yet.' },
+      { name: 'Try each part, then pay for it', text: 'You pay in stages, never for a part you have not received.' },
+      { name: 'Everything in your name', text: 'You receive the code and the accounts, and the system is yours.' },
     ],
   },
   end: {
