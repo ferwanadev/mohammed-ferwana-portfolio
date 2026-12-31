@@ -79,11 +79,7 @@ function startStage(stage) {
 
   // The curtain as fabric where the browser can draw it, the flat folds where it cannot.
   const curtain = stage.querySelector('.curtain');
-  let cloth = createCloth(curtain, () => {
-    cloth = null;
-    delete curtain.dataset.cloth;
-  });
-  if (cloth) curtain.dataset.cloth = '';
+  const cloth = createCloth(curtain);
   /** How closed the opening is. CSS plays it, so it is read from the first fold. */
   const opened = () => clamp((new DOMMatrix(getComputedStyle(folds[0]).transform).a - 0.1) / 0.9);
 
@@ -285,7 +281,6 @@ function startStage(stage) {
     window.removeEventListener('pointermove', onPointer);
     window.removeEventListener('pointerdown', onPointer);
     cloth?.remove();
-    delete curtain.dataset.cloth;
     stage.removeEventListener('click', onClick);
     stage.removeEventListener('focusin', onFocus);
   };
