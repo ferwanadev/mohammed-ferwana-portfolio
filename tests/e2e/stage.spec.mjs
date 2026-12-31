@@ -168,7 +168,7 @@ for (const { path, lang, dir, prefix, headline } of HOMES) {
   });
 }
 
-test('the opening curtain plays once per visit and opens within two seconds', async ({ page }) => {
+test('the opening curtain plays once per visit and is soon out of the way', async ({ page }) => {
   await page.goto('/ar');
   expect(await page.evaluate(() => sessionStorage.getItem('curtain-seen'))).toBe('1');
   await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 4000 });
@@ -176,6 +176,69 @@ test('the opening curtain plays once per visit and opens within two seconds', as
   await page.reload();
   await expect(page.locator('html')).not.toHaveClass(/intro/);
   expect(await curtainWidth(page)).toBeLessThan(120);
+});
+
+// How many characters are still waiting to be written.
+const unwritten = (page) =>
+  page.evaluate(() => [...(CSS.highlights.get('unwritten') ?? [])].reduce((sum, range) => sum + range.toString().length, 0));
+const heroUnwritten = (page) =>
+  page.evaluate(() =>
+    [...(CSS.highlights.get('unwritten') ?? [])]
+      .filter((range) => range.startContainer.parentElement?.closest('.words.hero'))
+      .reduce((sum, range) => sum + range.toString().length, 0),
+  );
+const screenWidth = (page) => page.locator('.card[data-index="0"]').evaluate((el) => el.getBoundingClientRect().width);
+
+test('after the curtain the screens come closer', async ({ page }) => {
+  await page.goto('/ar');
+  await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
+  const far = await screenWidth(page);
+  await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 4000 });
+  expect(far).toBeLessThan((await screenWidth(page)) * 0.85);
+});
+
+test('the headline is written out on the first visit, then the button appears', async ({ page }) => {
+  await page.goto('/ar');
+  await expect.poll(() => heroUnwritten(page)).toBeGreaterThan(20);
+  await expect(page.locator('.hero .button')).toHaveCSS('opacity', '0');
+  await expect.poll(() => heroUnwritten(page), { timeout: 6000 }).toBe(0);
+  await expect(page.locator('.hero .button')).toHaveCSS('opacity', '1');
+  await page.reload();
+  await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
+  expect(await heroUnwritten(page)).toBe(0);
+});
+
+for (const [name, act] of Object.entries({
+  wheel: (page) => page.mouse.wheel(0, 40),
+  key: (page) => page.keyboard.press('Shift'),
+  touch: (page) => page.locator('.pin').dispatchEvent('touchstart'),
+})) {
+  test(`a ${name} during the opening shows everything at once`, async ({ page }) => {
+    await page.goto('/ar');
+    await expect.poll(() => heroUnwritten(page)).toBeGreaterThan(20);
+    await act(page);
+    await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 300 });
+    await expect.poll(() => heroUnwritten(page), { timeout: 300 }).toBe(0);
+  });
+}
+
+test('each project is written when the visitor reaches it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 810 });
+  await page.goto('/ar#top');
+  await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
+  const words = page.locator('.words[data-scene-holder="2"]');
+  await expect(words).toHaveAttribute('data-writing', 'held');
+  await goToScene(page, 2);
+  await expect(words).toHaveAttribute('data-writing', 'done', { timeout: 4000 });
+  expect(await words.locator('h2').evaluate((el) => el.textContent)).toBe('صون');
+});
+
+test('reduced motion writes nothing', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/ar');
+  await page.waitForTimeout(600);
+  expect(await unwritten(page)).toBe(0);
+  await expect(page.locator('.hero .button')).toHaveCSS('opacity', '1');
 });
 
 test('the curtain closes after the last scene', async ({ page }) => {

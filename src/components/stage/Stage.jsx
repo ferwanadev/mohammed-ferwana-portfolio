@@ -7,8 +7,14 @@ import { pathFor } from '@/lib/site.mjs';
 import { FOLLOW, SCENES, cardPose, clamp, ease, mix, sceneAt, scrollForScene, smooth } from '@/lib/stageMath.mjs';
 import Curtain, { FOLDS } from './Curtain';
 import StageCard from './StageCard';
+import { canWrite, createWriter } from './writer.mjs';
 
 const STACKED = '(max-aspect-ratio: 1/1), (max-width: 640px)';
+/** The headline waits for the screens to come close, then is written. */
+const HERO_WAIT = 1900;
+/** When the curtain and the camera have finished. */
+const INTRO_END = 2500;
+const OPENING_INPUTS = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'scroll'];
 
 function wallColours(shift, scene) {
   const hue = 8 + shift;
@@ -51,6 +57,22 @@ function startStage(stage) {
   // What is on the page now, so it is only written again when it changes.
   let hung = '';
   let shownScene = null;
+
+  const root = document.documentElement;
+  const rtl = flip === 1;
+  const writer = (box, heading, pace) =>
+    createWriter(
+      box,
+      [
+        { element: box.querySelector(heading), duration: pace[0] },
+        { element: box.querySelector('p'), duration: pace[1] },
+      ],
+      { rtl },
+    );
+  // The headline is written on the first visit only, each project when it is first reached.
+  const hero = canWrite() && root.classList.contains('intro') ? writer(words[0], 'h1', [550, 750]) : null;
+  const writers = canWrite() ? words.map((box, i) => (i === 0 ? hero : writer(box, 'h2', [300, 650]))) : [];
+  let first = true;
 
   const goal = () => {
     const rect = stage.getBoundingClientRect();
@@ -101,7 +123,7 @@ function startStage(stage) {
       el.style.opacity = el === arch || stacked ? 1 - small : 1;
     });
     // The opening belongs to CSS, so the script leaves the folds alone until it ends.
-    const folding = document.documentElement.classList.contains('intro') ? '' : `${exit} ${width}`;
+    const folding = root.classList.contains('intro') ? '' : `${exit} ${width}`;
     if (folding && folding !== hung) hang(exit, width);
     hung = folding;
 
@@ -129,6 +151,12 @@ function startStage(stage) {
       const seen = clamp(1 - Math.abs(distance) * 2.7);
       el.style.opacity = seen;
       el.style.pointerEvents = seen > 0.5 ? 'auto' : 'none';
+      // A block the page already opens on is shown whole. The others are written as they arrive.
+      const own = i > 0 && writers[i];
+      if (own && first && seen > 0.3) own.finish();
+      else if (own && seen > 0.3) own.start(now);
+      else if (own && own.started && seen === 0) own.finish();
+      writers[i]?.step(now);
       el.style.transform = `translate3d(0,calc(${stacked ? '0px' : '-50%'} + ${-distance * 110}px),0)`;
     });
 
@@ -138,6 +166,8 @@ function startStage(stage) {
     trioItems.forEach((item, i) => {
       item.style.transform = `translate3d(0,${(1 - shown) * (60 + i * 45)}px,0)`;
     });
+
+    first = false;
 
     const near = Math.round(scene);
     if (near !== shownScene) {
@@ -170,14 +200,29 @@ function startStage(stage) {
     if (!holder || !event.target.matches(':focus-visible')) return;
     const scene = Number(holder.dataset.sceneHolder);
     if (Math.abs(sceneAt(goal()).scene - scene) > 0.05) goTo(scene, 'instant');
+    writers[scene]?.finish();
   };
 
   const observer = new IntersectionObserver(([entry]) => {
     cancelAnimationFrame(frame);
     if (entry.isIntersecting) frame = requestAnimationFrame(draw);
   });
-  const endIntro = () => document.documentElement.classList.remove('intro');
-  const introTimer = setTimeout(endIntro, 2100);
+  const endIntro = () => root.classList.remove('intro');
+  const introTimer = setTimeout(endIntro, INTRO_END);
+  // A visitor who moves, taps or types gets the whole page at once.
+  const skip = () => {
+    OPENING_INPUTS.forEach((type) => window.removeEventListener(type, skip));
+    clearTimeout(introTimer);
+    hero?.finish();
+    endIntro();
+  };
+  if (root.classList.contains('intro')) {
+    if (window.scrollY > 0) skip();
+    else {
+      OPENING_INPUTS.forEach((type) => window.addEventListener(type, skip, { passive: true }));
+      hero?.start(started, HERO_WAIT);
+    }
+  }
 
   observer.observe(stage);
   window.addEventListener('pointermove', onPointer, { passive: true });
@@ -189,6 +234,8 @@ function startStage(stage) {
     observer.disconnect();
     cancelAnimationFrame(frame);
     clearTimeout(introTimer);
+    OPENING_INPUTS.forEach((type) => window.removeEventListener(type, skip));
+    writers.forEach((item) => item?.finish());
     window.removeEventListener('pointermove', onPointer);
     stage.removeEventListener('click', onClick);
     stage.removeEventListener('focusin', onFocus);

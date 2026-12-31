@@ -708,6 +708,63 @@ html:not(.live) .trio ul {
   }
 }
 
+/* Behind the opening curtain the screens start far off, then come close. */
+.intro .pin > .card {
+  animation: opening-push 1.5s 1s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+.intro .pin > :is(.arch, .podium, .pool) {
+  animation: opening-grow 1.5s 1s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+@keyframes opening-push {
+  from {
+    translate: 0 0 -520px;
+  }
+}
+
+@keyframes opening-grow {
+  from {
+    scale: 0.82;
+  }
+}
+
+/* The words are written letter by letter. writer.mjs holds back what is still to come. */
+::highlight(unwritten) {
+  color: transparent;
+}
+
+/* Before the script arrives, the opening headline has not been written yet. */
+.intro .words.hero:not([data-writing]) :is(h1, p) {
+  color: transparent;
+}
+
+.intro .words.hero:not([data-writing]) .button,
+.words:is([data-writing="held"], [data-writing="writing"]) :is(.button, .text-link) {
+  opacity: 0;
+}
+
+.words[data-writing="done"] :is(.button, .text-link) {
+  animation: written 0.3s ease-out;
+}
+
+@keyframes written {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+.caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  margin-left: -1px;
+  background: currentColor;
+  pointer-events: none;
+}
+
 /* Wide windows: the column and the headline fit the longer line of each language. */
 @media (min-width: 641px) and (min-aspect-ratio: 1/1) {
   .live:lang(ar) .words {
