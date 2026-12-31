@@ -141,7 +141,7 @@ for (const { path, lang, dir, prefix, headline } of HOMES) {
     test(`${path} has no accessibility violations with motion set to ${reducedMotion}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion });
       await page.goto(path);
-      await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 4000 });
+      await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 6000 });
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
     });
@@ -171,7 +171,7 @@ for (const { path, lang, dir, prefix, headline } of HOMES) {
 test('the opening curtain plays once per visit and is soon out of the way', async ({ page }) => {
   await page.goto('/ar');
   expect(await page.evaluate(() => sessionStorage.getItem('curtain-seen'))).toBe('1');
-  await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 4000 });
+  await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 6000 });
   expect(await curtainWidth(page)).toBeLessThan(120);
   await page.reload();
   await expect(page.locator('html')).not.toHaveClass(/intro/);
@@ -193,7 +193,7 @@ test('after the curtain the screens come closer', async ({ page }) => {
   await page.goto('/ar');
   await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
   const far = await screenWidth(page);
-  await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 4000 });
+  await expect(page.locator('html')).not.toHaveClass(/intro/, { timeout: 6000 });
   expect(far).toBeLessThan((await screenWidth(page)) * 0.85);
 });
 

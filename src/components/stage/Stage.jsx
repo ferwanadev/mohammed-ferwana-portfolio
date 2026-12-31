@@ -7,13 +7,14 @@ import { pathFor } from '@/lib/site.mjs';
 import { FOLLOW, SCENES, cardPose, clamp, ease, mix, sceneAt, scrollForScene, smooth } from '@/lib/stageMath.mjs';
 import Curtain, { FOLDS } from './Curtain';
 import StageCard from './StageCard';
+import { createCloth } from './cloth.mjs';
 import { canWrite, createWriter } from './writer.mjs';
 
 const STACKED = '(max-aspect-ratio: 1/1), (max-width: 640px)';
 /** The headline waits for the screens to come close, then is written. */
 const HERO_WAIT = 1900;
-/** When the curtain and the camera have finished. */
-const INTRO_END = 2500;
+/** When the curtain, the camera and the drawing of the first screen have finished. */
+const INTRO_END = 3200;
 const OPENING_INPUTS = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'scroll'];
 
 function wallColours(shift, scene) {
@@ -75,6 +76,16 @@ function startStage(stage) {
   const hero = canWrite() && root.classList.contains('intro') ? writer(words[0], 'h1', [550, 750]) : null;
   const writers = canWrite() ? words.map((box, i) => (i === 0 ? hero : writer(box, 'h2', [300, 650]))) : [];
   let first = true;
+
+  // The curtain as fabric where the browser can draw it, the flat folds where it cannot.
+  const curtain = stage.querySelector('.curtain');
+  let cloth = createCloth(curtain, () => {
+    cloth = null;
+    delete curtain.dataset.cloth;
+  });
+  if (cloth) curtain.dataset.cloth = '';
+  /** How closed the opening is. CSS plays it, so it is read from the first fold. */
+  const opened = () => clamp((new DOMMatrix(getComputedStyle(folds[0]).transform).a - 0.1) / 0.9);
 
   /** Adds a picture of a site the first time its project is reached. */
   function loadPicture(holder) {
@@ -140,6 +151,7 @@ function startStage(stage) {
     const folding = root.classList.contains('intro') ? '' : `${exit} ${width}`;
     if (folding && folding !== hung) hang(exit, width);
     hung = folding;
+    cloth?.render(folding ? exit : opened(), { width, height, passed, now });
 
     cards.forEach(({ el, shade, gaps, parts, tour, mobile }, index) => {
       // Once a screen is settled in front and its words are written, it scrolls
@@ -206,7 +218,11 @@ function startStage(stage) {
       behavior,
     });
 
+  let lastX = null;
   const onPointer = (event) => {
+    const moved = lastX === null ? 0 : Math.abs(event.clientX - lastX);
+    lastX = event.clientX;
+    cloth?.touch(event.clientX, pin.clientWidth, event.type === 'pointerdown' ? 0.7 : Math.min(0.3, moved / 150));
     if (event.pointerType !== 'mouse') return;
     pointer.goalX = event.clientX / window.innerWidth - 0.5;
     pointer.goalY = event.clientY / window.innerHeight - 0.5;
@@ -249,6 +265,7 @@ function startStage(stage) {
 
   observer.observe(stage);
   window.addEventListener('pointermove', onPointer, { passive: true });
+  window.addEventListener('pointerdown', onPointer, { passive: true });
   stage.addEventListener('click', onClick);
   stage.addEventListener('focusin', onFocus);
   stage.dataset.ready = '';
@@ -266,6 +283,9 @@ function startStage(stage) {
       mobile?.replaceChildren();
     });
     window.removeEventListener('pointermove', onPointer);
+    window.removeEventListener('pointerdown', onPointer);
+    cloth?.remove();
+    delete curtain.dataset.cloth;
     stage.removeEventListener('click', onClick);
     stage.removeEventListener('focusin', onFocus);
   };

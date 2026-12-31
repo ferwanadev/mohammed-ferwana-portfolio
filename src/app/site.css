@@ -802,8 +802,109 @@ html:not(.live) .trio ul {
   transform: translateX(var(--open)) scaleX(0.1);
 }
 
+/* Drawn as fabric by WebGL. The folds stay underneath to time the opening. */
+.cloth {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.curtain[data-cloth] .fold {
+  visibility: hidden;
+}
+
 .intro .fold {
   animation: curtain-open 1.7s 0.25s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+/* On a first visit the first screen is drawn in lines, then the real system
+   takes the drawing's place, from the side Arabic starts reading. */
+.sketch,
+.sweep {
+  display: none;
+}
+
+.intro .card .sketch {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  animation: sketch-reveal 0.7s 2.4s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+.sketch .ground {
+  fill: #0b100c;
+}
+
+.sketch .line {
+  fill: none;
+  stroke: var(--copper-2);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sketch-draw 0.55s calc(0.8s + var(--n) * 1s) ease-out forwards;
+}
+
+@keyframes sketch-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sketch-reveal {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.intro .card .sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: block;
+  width: 3px;
+  background: var(--metal);
+  box-shadow: 0 0 22px 4px var(--copper-1);
+  animation: sweep 0.7s 2.4s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+@keyframes sweep {
+  0% {
+    left: 100%;
+    opacity: 0;
+  }
+
+  10%,
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 0;
+    opacity: 0;
+  }
+}
+
+/* The lifted parts and the reflection wait for the real screen. */
+.intro .card[data-sketch] :is(.part, .gap) {
+  animation: arrive 0.3s 2.9s both;
+}
+
+.intro .card[data-sketch] .reflection {
+  animation: arrive 0.5s 2.6s both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes curtain-open {

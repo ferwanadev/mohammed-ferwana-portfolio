@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Sketch from './Sketch';
 
 const percent = (value) => `${value * 100}%`;
 const RADIUS = { card: 'var(--part-radius)', circle: '50%', pill: '99px' };
@@ -22,7 +23,7 @@ export default function StageCard({ project, index, alt, priority }) {
   const url = `url(${image.src})`;
 
   return (
-    <div className="card" data-index={index} style={{ '--i': index, '--row': index + 2, aspectRatio: image.width / image.height }}>
+    <div className="card" data-index={index} data-sketch={project.sketch ? '' : undefined} style={{ '--i': index, '--row': index + 2, aspectRatio: image.width / image.height }}>
       <div className="reflection" style={{ backgroundImage: url }} aria-hidden="true" />
       <div className="edge" aria-hidden="true" />
       <div className="rim" aria-hidden="true" />
@@ -46,6 +47,7 @@ export default function StageCard({ project, index, alt, priority }) {
       ))}
       {/* The stage script puts these pictures in when the visitor reaches the project. */}
       {project.long && <div className="tour" data-src={project.long} aria-hidden="true" />}
+      {project.sketch && <Sketch shapes={project.sketch} width={image.width} height={image.height} />}
       <div className="shade" aria-hidden="true" />
       {project.mobile && <div className="mobile" data-src={project.mobile} aria-hidden="true" />}
     </div>
