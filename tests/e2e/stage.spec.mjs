@@ -304,6 +304,20 @@ test('reduced motion loads no tall picture', async ({ page }) => {
   expect(requested).toEqual([]);
 });
 
+test('the phone version stands beside a screen that is in front', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 810 });
+  await page.goto('/ar#top');
+  await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
+  const card = page.locator('.card[data-index="0"]');
+  await expect(card.locator('.mobile')).toHaveCSS('opacity', '0');
+  await goToScene(page, 1);
+  await expect(card.locator('.mobile')).toHaveCSS('opacity', '1', { timeout: 5000 });
+  expect(await card.locator('.mobile img').evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
+  await goToScene(page, 2);
+  await expect(card.locator('.mobile')).toHaveCSS('opacity', '0');
+  await expect(page.locator('.card[data-index="1"] .mobile')).toHaveCount(0);
+});
+
 test('the curtain closes after the last scene', async ({ page }) => {
   await page.goto('/ar');
   await page.waitForTimeout(2400);

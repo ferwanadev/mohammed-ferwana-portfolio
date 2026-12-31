@@ -161,3 +161,20 @@ for (const lang of LANGS) {
     await context.close();
   });
 }
+
+for (const [path, label, name] of [
+  ['/ar', 'اكتب اسم مشروعك', 'متجر الزيتون'],
+  ['/', "Type your project's name", 'Olive $& Store'],
+]) {
+  test(`${path} puts the visitor's project name on the closing screen and in the message`, async ({ page }) => {
+    await page.goto(`${path}#talk`);
+    const screen = page.locator('#talk .next-screen');
+    const message = async () => new URL(await page.locator('#talk .button').getAttribute('href')).searchParams.get('text');
+    const before = await message();
+    await page.getByLabel(label).fill(name);
+    await expect(screen).toContainText(name);
+    expect(await message()).toContain(name);
+    await page.getByLabel(label).fill('   ');
+    expect(await message()).toBe(before);
+  });
+}

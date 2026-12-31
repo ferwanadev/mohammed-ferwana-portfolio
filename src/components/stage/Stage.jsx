@@ -45,6 +45,7 @@ function startStage(stage) {
     el,
     shade: el.querySelector('.shade'),
     tour: el.querySelector('.tour'),
+    mobile: el.querySelector('.mobile'),
     gaps: [...el.querySelectorAll('.gap')],
     parts: [...el.querySelectorAll('.part')].map((part) => ({ part, lift: Number(part.dataset.lift) })),
   }));
@@ -75,15 +76,17 @@ function startStage(stage) {
   const writers = canWrite() ? words.map((box, i) => (i === 0 ? hero : writer(box, 'h2', [300, 650]))) : [];
   let first = true;
 
-  /** Adds the tall picture of a site the first time its project is reached. */
-  function loadTour(tour) {
-    if (tour.firstElementChild) return;
+  /** Adds a picture of a site the first time its project is reached. */
+  function loadPicture(holder) {
+    if (holder.firstElementChild) return;
     const picture = document.createElement('img');
     picture.alt = '';
     picture.decoding = 'async';
-    picture.src = tour.dataset.long;
-    tour.append(picture);
+    picture.src = holder.dataset.src;
+    holder.append(picture);
   }
+
+  const loaded = (holder) => Boolean(holder.firstElementChild?.complete && holder.firstElementChild.naturalHeight);
 
   const goal = () => {
     const rect = stage.getBoundingClientRect();
@@ -138,15 +141,15 @@ function startStage(stage) {
     if (folding && folding !== hung) hang(exit, width);
     hung = folding;
 
-    cards.forEach(({ el, shade, gaps, parts, tour }, index) => {
-      // A screen settled in front, with its words written, scrolls through its own site.
-      if (tour) {
-        const away = Math.abs(scene - index - 1);
-        if (away < 0.5) loadTour(tour);
-        const picture = tour.firstElementChild;
-        const ready = Boolean(picture?.complete && picture.naturalHeight);
-        el.toggleAttribute('data-touring', away < 0.25 && ready && words[index + 1].dataset.writing === 'done');
-      }
+    cards.forEach(({ el, shade, gaps, parts, tour, mobile }, index) => {
+      // Once a screen is settled in front and its words are written, it scrolls
+      // through its own site, and the phone version steps up beside it.
+      const away = Math.abs(scene - index - 1);
+      const writing = words[index + 1].dataset.writing;
+      const settled = away < 0.25 && writing !== 'held' && writing !== 'writing';
+      [tour, mobile].forEach((holder) => holder && away < 0.5 && loadPicture(holder));
+      if (tour) el.toggleAttribute('data-touring', settled && loaded(tour));
+      if (mobile) el.toggleAttribute('data-front', settled && loaded(mobile));
 
       const pose = cardPose({ index, scene, width, height, stacked });
       el.style.visibility = pose.visible ? 'visible' : 'hidden';
@@ -256,9 +259,11 @@ function startStage(stage) {
     clearTimeout(introTimer);
     OPENING_INPUTS.forEach((type) => window.removeEventListener(type, skip));
     writers.forEach((item) => item?.finish());
-    cards.forEach(({ el, tour }) => {
+    cards.forEach(({ el, tour, mobile }) => {
       el.removeAttribute('data-touring');
+      el.removeAttribute('data-front');
       tour?.replaceChildren();
+      mobile?.replaceChildren();
     });
     window.removeEventListener('pointermove', onPointer);
     stage.removeEventListener('click', onClick);

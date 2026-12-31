@@ -15,7 +15,8 @@ const TALENTVAULT = 'https://simera-p3-web.vercel.app';
 const SHOTS = {
   'saios-academy': { url: SAIOS, top: 0 },
   'saios-academy-phone': { url: `${SAIOS}/login`, top: 0, phone: true },
-  'pced-phone': { url: PCED, top: 0, phone: true },
+  'pced-phone': { url: PCED, top: 0, phone: true, screens: 1 },
+  'saios-academy-home-phone': { url: SAIOS, top: 0, phone: true },
   pced: { url: PCED, top: 0 },
   talentvault: { url: TALENTVAULT, top: 0 },
   'pced-detail': { url: PCED, top: 1480, trim: 135 },

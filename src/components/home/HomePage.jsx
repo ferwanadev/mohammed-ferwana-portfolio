@@ -3,6 +3,7 @@ import Stage from '@/components/stage/Stage';
 import { siteMetadata } from '@/data/siteMetadata';
 import WhatsAppButton from '@/components/shared/WhatsAppButton';
 import FollowButton from './FollowButton';
+import NextScreen from './NextScreen';
 import Services from './Services';
 import Start from './Start';
 import { getContent } from '@/data/content';
@@ -59,7 +60,7 @@ export default function HomePage({ lang }) {
         <div className="beam" aria-hidden="true" />
         <h2>{end.title}</h2>
         <p>{end.text}</p>
-        <WhatsAppButton lang={lang} />
+        <NextScreen number={siteMetadata.whatsapp} words={end.screen} button={whatsapp.button} home={whatsapp.home} />
       </section>
 
       <FollowButton number={siteMetadata.whatsapp} label={whatsapp.button} home={whatsapp.home} messages={messages} />

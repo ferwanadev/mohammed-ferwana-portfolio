@@ -44,9 +44,10 @@ export default function StageCard({ project, index, alt, priority }) {
           }}
         />
       ))}
-      {/* The stage script puts the tall picture here when the visitor reaches the project. */}
-      {project.long && <div className="tour" data-long={project.long} aria-hidden="true" />}
+      {/* The stage script puts these pictures in when the visitor reaches the project. */}
+      {project.long && <div className="tour" data-src={project.long} aria-hidden="true" />}
       <div className="shade" aria-hidden="true" />
+      {project.mobile && <div className="mobile" data-src={project.mobile} aria-hidden="true" />}
     </div>
   );
 }

@@ -197,6 +197,12 @@ export const en = {
   end: {
     title: 'The stage is yours.',
     text: "Tell me what you want to build, and I'll reply with the next step.",
+    screen: {
+      kicker: 'Your screen, next',
+      empty: 'Your project',
+      label: "Type your project's name",
+      message: 'Hi Mohammed, I have a project called {name}.',
+    },
   },
   footer: { profiles: 'My profiles', cv: 'My CV' },
   projectPage: {

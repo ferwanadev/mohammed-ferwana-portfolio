@@ -15,6 +15,7 @@ export const projects = [
       { x: 588, y: 24, w: 596, h: 53, lift: 65, shape: 'pill' },
     ],
     long: '/images/projects/saios-academy-long.webp',
+    mobile: '/images/projects/saios-academy-home-phone.webp',
     links: { live: 'https://academy.saios.space/ar', code: null },
   },
   {
@@ -60,6 +61,7 @@ export const projects = [
     blank: '#4b4742',
     crops: [{ x: 142, y: 362, w: 260, h: 207, lift: 125, shape: 'card' }],
     long: '/images/projects/pced-long.webp',
+    mobile: '/images/projects/pced-phone.webp',
     links: { live: 'https://pced.vercel.app', code: null },
   },
   {
