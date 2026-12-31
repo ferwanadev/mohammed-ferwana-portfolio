@@ -8,6 +8,7 @@ import { FOLLOW, SCENES, cardPose, clamp, ease, mix, sceneAt, scrollForScene, sm
 import Curtain, { FOLDS } from './Curtain';
 import StageCard from './StageCard';
 import { createCloth } from './cloth.mjs';
+import Watch from './Watch';
 import { canWrite, createWriter } from './writer.mjs';
 
 const STACKED = '(max-aspect-ratio: 1/1), (max-width: 640px)';
@@ -321,6 +322,7 @@ export default function Stage({ lang, text, large, small, children }) {
             <Link className="text-link" href={pathFor(lang, project.slug)} data-project-link={i} aria-label={`${text.open}: ${project.text.name}`}>
               {text.open}
             </Link>
+            {project.videos?.[lang] && <Watch video={project.videos[lang]} name={project.text.name} label={text.watch} close={text.close} />}
           </div>
         ))}
 

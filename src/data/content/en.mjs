@@ -21,7 +21,7 @@ export const en = {
     // A project that a message names differently from its page title.
     names: { pced: 'the PCED website' },
   },
-  stage: { index: 'Projects', open: 'See the project', more: 'More of my work' },
+  stage: { index: 'Projects', open: 'See the project', more: 'More of my work', watch: 'Watch the demo', close: 'Close' },
   projects: {
     sawn: {
       name: 'Sawn',

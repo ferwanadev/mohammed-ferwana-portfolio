@@ -984,12 +984,79 @@ html:not(.live) .trio ul {
 }
 
 .intro .words.hero:not([data-writing]) .button,
-.words:is([data-writing="held"], [data-writing="writing"]) :is(.button, .text-link) {
+.words:is([data-writing="held"], [data-writing="writing"]) :is(.button, .text-link, .watch) {
   opacity: 0;
 }
 
-.words[data-writing="done"] :is(.button, .text-link) {
+.words[data-writing="done"] :is(.button, .text-link, .watch) {
   animation: written 0.3s ease-out;
+}
+
+/* A project's video: the button beside its link, and the box it plays in. */
+.watch,
+.screening button {
+  border: 1px solid var(--copper-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--copper-2);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.watch {
+  margin-inline-start: 16px;
+  padding: 6px 18px;
+}
+
+.watch::before {
+  content: "";
+  display: inline-block;
+  margin-inline-end: 10px;
+  border-block: 6px solid transparent;
+  /* A play mark points right in both reading directions. */
+  border-left: 10px solid currentColor;
+}
+
+.watch:hover,
+.screening button:hover {
+  background: var(--copper-2);
+  color: #1b0a10;
+}
+
+.screening {
+  width: min(960px, 100vw - 24px, (100svh - 110px) * 16 / 9);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: var(--copper-2);
+}
+
+.screening::backdrop {
+  background: rgb(8 4 8 / 0.88);
+}
+
+.screening button {
+  display: block;
+  margin-inline-start: auto;
+  margin-block-end: 12px;
+  padding: 6px 20px;
+}
+
+.screening video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #000;
+}
+
+html:has(.screening) {
+  overflow: hidden;
 }
 
 @keyframes written {
@@ -1166,6 +1233,23 @@ html:not(.live) .trio ul {
 
   .live .fold {
     transform: translateX(var(--open)) scaleX(0.04);
+  }
+}
+
+/* On a small phone the video button shares the link's line, so the words grow no
+   taller and the title stays below the picture. */
+@media (max-width: 400px) {
+  .words:has(.watch) :is(.text-link, .watch) {
+    font-size: 15px;
+  }
+
+  .watch {
+    margin-inline-start: 10px;
+    padding: 4px 10px;
+  }
+
+  .watch::before {
+    margin-inline-end: 6px;
   }
 }
 

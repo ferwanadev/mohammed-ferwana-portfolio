@@ -35,6 +35,8 @@ export const projects = [
     hue: 8,
     image: { src: '/images/projects/sawn.webp', width: 1600, height: 900 },
     detail: { src: '/images/projects/sawn-detail.webp', width: 1250, height: 600 },
+    // One video per language that has one. Its captions are part of the picture.
+    videos: { ar: { src: '/videos/sawn.mp4', poster: '/videos/sawn-poster.webp' } },
     blank: '#f5f7f9',
     crops: [
       { x: 552, y: 173, w: 189, h: 140, lift: 120, shape: 'card' },

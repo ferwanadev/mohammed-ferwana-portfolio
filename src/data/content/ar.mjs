@@ -19,7 +19,7 @@ export const ar = {
     // A project that a message names differently from its page title.
     names: { pced: 'موقع الهيئة الأهلية' },
   },
-  stage: { index: 'الأعمال', open: 'شاهد المشروع', more: 'أعمال أخرى' },
+  stage: { index: 'الأعمال', open: 'شاهد المشروع', more: 'أعمال أخرى', watch: 'شاهد العرض', close: 'إغلاق' },
   projects: {
     sawn: {
       name: 'صون',
