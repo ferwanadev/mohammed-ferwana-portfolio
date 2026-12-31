@@ -44,7 +44,7 @@ for (const { path, lang, dir, prefix, headline } of HOMES) {
   test(`${path} opens with the headline in the site font`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('h1')).toHaveText(headline);
-    expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(/Plex/);
+    expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(/Readex/);
   });
 
   test(`${path} sets the language, one h1 and seven project links`, async ({ page }) => {

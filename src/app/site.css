@@ -34,7 +34,7 @@ html {
 }
 
 body {
-  font-family: var(--font-site), "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  font-family: var(--font-site), Tahoma, sans-serif;
   font-size: 21px;
   font-weight: 500;
   line-height: 1.7;
@@ -445,6 +445,8 @@ main:focus {
 }
 
 .words.hero h1 span:last-child b {
+  /* Room for the letters that hang below the line. Inline padding moves nothing else. */
+  padding-block-end: 0.14em;
   background: var(--metal) no-repeat right bottom / 100% 0.07em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -682,6 +684,11 @@ html:not(.live) .trio ul {
   font-size: clamp(15px, 1.5vw, 21px);
 }
 
+/* The copper line hangs below the headline, so the sentence steps down. */
+.live .words.hero p {
+  margin-block-start: min(24px, 3svh);
+}
+
 .live .words:not(.hero),
 .live .trio {
   opacity: 0;
@@ -912,7 +919,7 @@ html:not(.live) .trio ul {
   }
 
   .live:lang(ar) .words h1 {
-    font-size: min(84px, 5.6vw, 14svh);
+    font-size: min(80px, 5.2vw, 13.5svh);
   }
 
   .live:lang(en) .words h1 {
