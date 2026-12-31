@@ -14,6 +14,7 @@ export const projects = [
       { x: 259, y: 220, w: 373, h: 373, lift: 105, shape: 'circle' },
       { x: 588, y: 24, w: 596, h: 53, lift: 65, shape: 'pill' },
     ],
+    long: '/images/projects/saios-academy-long.webp',
     links: { live: 'https://academy.saios.space/ar', code: null },
   },
   {
@@ -58,6 +59,7 @@ export const projects = [
     detail: { src: '/images/projects/pced-detail.webp', width: 2160, height: 1013 },
     blank: '#4b4742',
     crops: [{ x: 142, y: 362, w: 260, h: 207, lift: 125, shape: 'card' }],
+    long: '/images/projects/pced-long.webp',
     links: { live: 'https://pced.vercel.app', code: null },
   },
   {

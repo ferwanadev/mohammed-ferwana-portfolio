@@ -36,9 +36,12 @@ export function createWriter(box, pieces, { rtl }) {
   caret.setAttribute('aria-hidden', 'true');
 
   let clock = 0;
+  const ends = [];
   const lines = pieces.flatMap(({ element, duration }) => {
+    delete element.dataset.written;
     const nodes = textNodes(element);
     const total = nodes.reduce((sum, node) => sum + node.length, 0);
+    ends.push({ element, at: clock + duration });
     return nodes.map((node) => {
       const range = new Range();
       range.selectNodeContents(node);
@@ -65,8 +68,12 @@ export function createWriter(box, pieces, { rtl }) {
     if (!caret.isConnected) box.append(caret);
   }
 
+  // `data-written` on an element lets the styles follow it, such as the line under the headline.
+  const markWritten = (passed) => ends.forEach(({ element, at }) => passed >= at && (element.dataset.written = ''));
+
   function finish() {
     if (box.dataset.writing === 'done') return;
+    markWritten(Infinity);
     lines.forEach(({ range }) => held.delete(range));
     caret.remove();
     box.dataset.writing = 'done';
@@ -90,6 +97,7 @@ export function createWriter(box, pieces, { rtl }) {
         current = line;
         written = count;
       });
+      markWritten(passed);
       if (passed >= clock) finish();
       else if (current) placeCaret(current, written);
     },

@@ -241,6 +241,69 @@ test('reduced motion writes nothing', async ({ page }) => {
   await expect(page.locator('.hero .button')).toHaveCSS('opacity', '1');
 });
 
+const tallPictures = (page) => {
+  const seen = [];
+  page.on('request', (request) => request.url().includes('-long.webp') && seen.push(request.url()));
+  return seen;
+};
+
+test('the stage lights come up during the opening', async ({ page }) => {
+  await page.goto('/ar');
+  const dark = () =>
+    page.locator('.pin').evaluate((el) => {
+      const cover = getComputedStyle(el, '::after');
+      return cover.content === 'none' ? 0 : Number(cover.opacity);
+    });
+  expect(await dark()).toBeGreaterThan(0.5);
+  await expect.poll(dark, { timeout: 4000 }).toBe(0);
+});
+
+test('a copper line is drawn under the promise once it is written', async ({ page }) => {
+  await page.goto('/ar');
+  // The line follows the words themselves, also where the promise wraps.
+  const line = () =>
+    page
+      .locator('.hero h1 span')
+      .last()
+      .locator('b')
+      .evaluate((el) => {
+        const style = getComputedStyle(el);
+        return style.backgroundImage === 'none' ? 'missing' : style.backgroundSize.split(' ')[0];
+      });
+  await expect.poll(line).toBe('0%');
+  await expect.poll(line, { timeout: 6000 }).toBe('100%');
+});
+
+test('a project screen scrolls through its site once its words are written', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 810 });
+  const requested = tallPictures(page);
+  await page.goto('/ar#top');
+  await expect(page.locator('.stage[data-ready]')).toHaveCount(1);
+  await page.waitForTimeout(500);
+  expect(requested).toEqual([]);
+  await goToScene(page, 1);
+  const card = page.locator('.card[data-index="0"]');
+  await expect(card).toHaveAttribute('data-touring', '', { timeout: 5000 });
+  const top = () => card.locator('.tour img').evaluate((el) => el.getBoundingClientRect().top);
+  const before = await top();
+  await page.waitForTimeout(3000);
+  expect(await top()).toBeLessThan(before - 20);
+  await expect(card.locator('.part').first()).toHaveCSS('opacity', '0');
+  await goToScene(page, 2);
+  await expect(card).not.toHaveAttribute('data-touring', '');
+  // Sawn has no public page to photograph, so its screen keeps its lifted parts.
+  await expect(page.locator('.card[data-index="1"] .tour')).toHaveCount(0);
+});
+
+test('reduced motion loads no tall picture', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const requested = tallPictures(page);
+  await page.goto('/ar');
+  await page.mouse.wheel(0, 2000);
+  await page.waitForTimeout(800);
+  expect(requested).toEqual([]);
+});
+
 test('the curtain closes after the last scene', async ({ page }) => {
   await page.goto('/ar');
   await page.waitForTimeout(2400);

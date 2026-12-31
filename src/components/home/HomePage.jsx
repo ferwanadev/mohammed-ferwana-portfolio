@@ -31,7 +31,10 @@ export default function HomePage({ lang }) {
       >
         <h1>
           {hero.title.split('\n').map((line, i) => (
-            <span key={line}>{i ? ` ${line}` : line}</span>
+            <span key={line}>
+              {i ? ' ' : null}
+              <b>{line}</b>
+            </span>
           ))}
         </h1>
         <p>{hero.intro}</p>

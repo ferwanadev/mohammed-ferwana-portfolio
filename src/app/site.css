@@ -351,6 +351,45 @@ main:focus {
   display: none;
 }
 
+/* A screen in front scrolls through its own site. The script adds the tall picture. */
+.tour {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  container-type: size;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.tour img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: tour 9s ease-in-out infinite alternate paused;
+}
+
+.card[data-touring] .tour {
+  opacity: 1;
+}
+
+.card[data-touring] .tour img {
+  animation-play-state: running;
+}
+
+@keyframes tour {
+  0%,
+  10% {
+    transform: translateY(0);
+  }
+
+  90%,
+  100% {
+    transform: translateY(calc(100cqh - 100%));
+  }
+}
+
 /* Text */
 .words h1 {
   font-size: clamp(44px, 6vw, 88px);
@@ -363,6 +402,27 @@ main:focus {
 
 .words p {
   margin-block: 16px 26px;
+}
+
+/* A copper line under the promise, drawn once it has been written. */
+.words.hero h1 b {
+  font: inherit;
+}
+
+.words.hero h1 span:last-child b {
+  background: var(--metal) no-repeat right bottom / 100% 0.07em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.5s cubic-bezier(0.3, 0.6, 0.2, 1);
+}
+
+[dir="ltr"] .words.hero h1 span:last-child b {
+  background-position: left bottom;
+}
+
+.words.hero[data-writing] h1:not([data-written]) span:last-child b,
+.intro .words.hero:not([data-writing]) h1 span:last-child b {
+  background-size: 0% 0.07em;
 }
 
 .trio .frame {
@@ -546,6 +606,12 @@ html:not(.live) .trio ul {
   opacity: 0;
 }
 
+/* While the site scrolls, the lifted parts step back into the screen. */
+.live .card[data-touring] :is(.gap, .part) {
+  opacity: 0 !important;
+  transition: opacity 0.4s;
+}
+
 .live .part {
   box-shadow: 0 26px 44px rgba(20, 2, 12, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.5);
   will-change: transform;
@@ -726,6 +792,41 @@ html:not(.live) .trio ul {
 @keyframes opening-grow {
   from {
     scale: 0.82;
+  }
+}
+
+/* The hall is dim behind the curtain, then a light comes up on the screens. */
+.intro .pin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(42% 55% at var(--x) 46%, rgba(12, 0, 7, 0.5), rgba(12, 0, 7, 0.84));
+  animation: lights-up 0.8s 1.6s ease-out both;
+}
+
+@keyframes lights-up {
+  to {
+    opacity: 0;
+  }
+}
+
+.intro .pin > .beam {
+  animation: spotlight 1s 1.4s both;
+}
+
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  55% {
+    opacity: 0.35;
   }
 }
 

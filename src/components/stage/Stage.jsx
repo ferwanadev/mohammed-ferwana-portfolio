@@ -44,6 +44,7 @@ function startStage(stage) {
   const cards = all('.card').map((el) => ({
     el,
     shade: el.querySelector('.shade'),
+    tour: el.querySelector('.tour'),
     gaps: [...el.querySelectorAll('.gap')],
     parts: [...el.querySelectorAll('.part')].map((part) => ({ part, lift: Number(part.dataset.lift) })),
   }));
@@ -73,6 +74,16 @@ function startStage(stage) {
   const hero = canWrite() && root.classList.contains('intro') ? writer(words[0], 'h1', [550, 750]) : null;
   const writers = canWrite() ? words.map((box, i) => (i === 0 ? hero : writer(box, 'h2', [300, 650]))) : [];
   let first = true;
+
+  /** Adds the tall picture of a site the first time its project is reached. */
+  function loadTour(tour) {
+    if (tour.firstElementChild) return;
+    const picture = document.createElement('img');
+    picture.alt = '';
+    picture.decoding = 'async';
+    picture.src = tour.dataset.long;
+    tour.append(picture);
+  }
 
   const goal = () => {
     const rect = stage.getBoundingClientRect();
@@ -127,7 +138,16 @@ function startStage(stage) {
     if (folding && folding !== hung) hang(exit, width);
     hung = folding;
 
-    cards.forEach(({ el, shade, gaps, parts }, index) => {
+    cards.forEach(({ el, shade, gaps, parts, tour }, index) => {
+      // A screen settled in front, with its words written, scrolls through its own site.
+      if (tour) {
+        const away = Math.abs(scene - index - 1);
+        if (away < 0.5) loadTour(tour);
+        const picture = tour.firstElementChild;
+        const ready = Boolean(picture?.complete && picture.naturalHeight);
+        el.toggleAttribute('data-touring', away < 0.25 && ready && words[index + 1].dataset.writing === 'done');
+      }
+
       const pose = cardPose({ index, scene, width, height, stacked });
       el.style.visibility = pose.visible ? 'visible' : 'hidden';
       if (!pose.visible) return;
@@ -236,6 +256,10 @@ function startStage(stage) {
     clearTimeout(introTimer);
     OPENING_INPUTS.forEach((type) => window.removeEventListener(type, skip));
     writers.forEach((item) => item?.finish());
+    cards.forEach(({ el, tour }) => {
+      el.removeAttribute('data-touring');
+      tour?.replaceChildren();
+    });
     window.removeEventListener('pointermove', onPointer);
     stage.removeEventListener('click', onClick);
     stage.removeEventListener('focusin', onFocus);
