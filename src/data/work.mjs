@@ -8,6 +8,7 @@ export const projects = [
     size: 'large',
     hue: 14,
     image: { src: '/images/projects/saios-academy.webp', width: 1600, height: 900 },
+    videos: { ar: { src: '/videos/saios.mp4', poster: '/videos/saios-poster.webp' } },
     detail: null,
     blank: null,
     crops: [

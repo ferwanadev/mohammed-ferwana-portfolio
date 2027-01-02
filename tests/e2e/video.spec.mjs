@@ -74,3 +74,34 @@ test('the English page offers no Arabic video', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.watch')).toHaveCount(0);
 });
+
+async function openSaios(page) {
+  await page.addInitScript(() => sessionStorage.setItem('curtain-seen', '1'));
+  await page.goto('/ar');
+  await expect(page.locator('.stage[data-ready]')).toBeAttached();
+  await page.locator('.stage-index button', { hasText: 'سايوس' }).dispatchEvent('click');
+  const button = page.getByRole('button', { name: /شاهد العرض: سايوس/ });
+  await expect(button.locator('..')).toHaveCSS('opacity', '1');
+  return button;
+}
+
+test('the SAIOS video opens and plays from its own project', async ({ page }) => {
+  const button = await openSaios(page);
+  await button.click();
+
+  const video = screening(page).locator('video');
+  await expect(video).toHaveAttribute('src', '/videos/saios.mp4');
+  await expect.poll(() => video.evaluate((el) => el.currentTime), { timeout: 10_000 }).toBeGreaterThan(0.2);
+});
+
+test('on a small phone the SAIOS button does not push the title into the picture', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await openSaios(page);
+  const gap = () =>
+    page.evaluate(() => {
+      const picture = document.querySelector('.card[data-index="0"]').getBoundingClientRect();
+      const title = document.querySelector('.words[data-scene-holder="1"] h2').getBoundingClientRect();
+      return title.top - picture.bottom;
+    });
+  await expect.poll(gap).toBeGreaterThan(0);
+});
