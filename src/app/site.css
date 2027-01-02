@@ -1236,9 +1236,9 @@ html:has(.screening) {
   }
 }
 
-/* On a small phone the video button shares the link's line, so the words grow no
-   taller and the title stays below the picture. */
-@media (max-width: 400px) {
+/* Where the words' column is narrow (a small phone, or a small wide window) the video
+   button shares the link's line, so the words grow no taller and stay clear of the picture. */
+@media (max-width: 400px), (min-width: 641px) and (max-width: 1100px) and (min-aspect-ratio: 1/1) {
   .words:has(.watch) :is(.text-link, .watch) {
     font-size: 15px;
   }
