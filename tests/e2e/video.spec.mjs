@@ -75,33 +75,39 @@ test('the English page offers no Arabic video', async ({ page }) => {
   await expect(page.locator('.watch')).toHaveCount(0);
 });
 
-async function openSaios(page) {
-  await page.addInitScript(() => sessionStorage.setItem('curtain-seen', '1'));
-  await page.goto('/ar');
-  await expect(page.locator('.stage[data-ready]')).toBeAttached();
-  await page.locator('.stage-index button', { hasText: 'سايوس' }).dispatchEvent('click');
-  const button = page.getByRole('button', { name: /شاهد العرض: سايوس/ });
-  await expect(button.locator('..')).toHaveCSS('opacity', '1');
-  return button;
+// The projects with a video besides Sawn, each at its place on the stage.
+for (const { word, card, src } of [
+  { word: 'سايوس', card: 0, src: '/videos/saios.mp4' },
+  { word: 'الهيئة', card: 3, src: '/videos/pced.mp4' },
+]) {
+  const openProject = async (page) => {
+    await page.addInitScript(() => sessionStorage.setItem('curtain-seen', '1'));
+    await page.goto('/ar');
+    await expect(page.locator('.stage[data-ready]')).toBeAttached();
+    await page.locator('.stage-index button', { hasText: word }).dispatchEvent('click');
+    const button = page.getByRole('button', { name: new RegExp(`شاهد العرض: .*${word}`) });
+    await expect(button.locator('..')).toHaveCSS('opacity', '1');
+    return button;
+  };
+
+  test(`the ${word} video opens and plays from its own project`, async ({ page }) => {
+    const button = await openProject(page);
+    await button.click();
+
+    const video = screening(page).locator('video');
+    await expect(video).toHaveAttribute('src', src);
+    await expect.poll(() => video.evaluate((el) => el.currentTime), { timeout: 10_000 }).toBeGreaterThan(0.2);
+  });
+
+  test(`on a small phone the ${word} button does not push the title into the picture`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await openProject(page);
+    const gap = () =>
+      page.evaluate((card) => {
+        const picture = document.querySelector(`.card[data-index="${card}"]`).getBoundingClientRect();
+        const title = document.querySelector(`.words[data-scene-holder="${card + 1}"] h2`).getBoundingClientRect();
+        return title.top - picture.bottom;
+      }, card);
+    await expect.poll(gap).toBeGreaterThan(0);
+  });
 }
-
-test('the SAIOS video opens and plays from its own project', async ({ page }) => {
-  const button = await openSaios(page);
-  await button.click();
-
-  const video = screening(page).locator('video');
-  await expect(video).toHaveAttribute('src', '/videos/saios.mp4');
-  await expect.poll(() => video.evaluate((el) => el.currentTime), { timeout: 10_000 }).toBeGreaterThan(0.2);
-});
-
-test('on a small phone the SAIOS button does not push the title into the picture', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 568 });
-  await openSaios(page);
-  const gap = () =>
-    page.evaluate(() => {
-      const picture = document.querySelector('.card[data-index="0"]').getBoundingClientRect();
-      const title = document.querySelector('.words[data-scene-holder="1"] h2').getBoundingClientRect();
-      return title.top - picture.bottom;
-    });
-  await expect.poll(gap).toBeGreaterThan(0);
-});

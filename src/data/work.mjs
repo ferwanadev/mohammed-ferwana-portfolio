@@ -71,6 +71,7 @@ export const projects = [
     size: 'large',
     hue: 5,
     image: { src: '/images/projects/pced.webp', width: 1600, height: 900 },
+    videos: { ar: { src: '/videos/pced.mp4', poster: '/videos/pced-poster.webp' } },
     detail: { src: '/images/projects/pced-detail.webp', width: 2160, height: 1013 },
     blank: '#4b4742',
     crops: [{ x: 142, y: 362, w: 260, h: 207, lift: 125, shape: 'card' }],
