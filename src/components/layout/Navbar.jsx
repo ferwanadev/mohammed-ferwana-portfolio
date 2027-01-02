@@ -80,6 +80,16 @@ export default function Navbar() {
 
           {/* Right Actions: Resume Dossier, Command Palette & Mobile Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            {/* The Arabic page for clients */}
+            <Link
+              href="/ar"
+              lang="ar"
+              hrefLang="ar"
+              className="px-1.5 sm:px-2.5 py-1.5 rounded-full text-xs font-semibold text-text-secondary hover:text-text-primary hover:bg-bg-tertiary/50 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              العربية
+            </Link>
+
             {/* Quick Resume Trigger - Direct 1-Click Download */}
             <a
               href="/resume/Mohammed_Ferwana_Resume.pdf"

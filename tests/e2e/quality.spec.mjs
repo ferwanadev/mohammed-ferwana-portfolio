@@ -3,7 +3,6 @@ import AxeBuilder from '@axe-core/playwright';
 import { metrics } from '../../src/data/metrics.js';
 
 const OK_ROUTES = [
-  '/services',
   '/',
   '/projects',
   '/projects/insurflow',

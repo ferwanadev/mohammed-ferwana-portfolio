@@ -5,10 +5,9 @@ import { OverlayProvider } from '@/context/OverlayContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import HideOnStandalone from '@/components/layout/HideOnStandalone';
 import CommandPalette from '@/components/overlays/CommandPalette';
 import MotionProvider from '@/components/shared/MotionProvider';
-import './globals.css';
+import '../globals.css';
 
 const monaSans = Mona_Sans({
   subsets: ['latin'],
@@ -92,30 +91,22 @@ export default function RootLayout({ children }) {
       </head>
       <body className="min-h-screen bg-bg text-ink antialiased font-sans flex flex-col selection:bg-violet/30 selection:text-ink">
         {/* Skip to Content Link for Accessibility */}
-        <HideOnStandalone>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-btn focus:text-btn-fg focus:rounded-md focus:shadow-lg"
         >
           Skip to main content
         </a>
-        </HideOnStandalone>
 
         <ThemeProvider>
           <OverlayProvider>
             <MotionProvider>
-            <HideOnStandalone>
-              <Navbar />
-            </HideOnStandalone>
+            <Navbar />
             <main id="main-content" className="flex-1">
               {children}
             </main>
-            <HideOnStandalone>
-              <Footer />
-            </HideOnStandalone>
-            <HideOnStandalone>
-              <CommandPalette />
-            </HideOnStandalone>
+            <Footer />
+            <CommandPalette />
             </MotionProvider>
           </OverlayProvider>
         </ThemeProvider>
