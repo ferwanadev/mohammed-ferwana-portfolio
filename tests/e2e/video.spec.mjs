@@ -78,6 +78,7 @@ test('the English page offers no Arabic video', async ({ page }) => {
 // The projects with a video besides Sawn, each at its place on the stage.
 for (const { word, card, src } of [
   { word: 'سايوس', card: 0, src: '/videos/saios.mp4' },
+  { word: 'تيم لاين', card: 2, src: '/videos/teamline.mp4' },
   { word: 'الهيئة', card: 3, src: '/videos/pced.mp4' },
 ]) {
   const openProject = async (page) => {

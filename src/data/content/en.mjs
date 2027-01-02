@@ -68,7 +68,7 @@ export const en = {
       role: 'Team leader and the only backend developer, in a team of five.',
       problem: 'Small teams follow their tasks in several places, so nobody is sure who does what.',
       built:
-        'A board with tasks and owners, time tracking, and reports you can export. Changes appear to the whole team right away.',
+        'A board with tasks, owners and priorities, with search and filters. Changes appear to the whole team right away.',
       technical: [
         'Node.js, Express and MongoDB, with 52 API endpoints in 8 modules.',
         'Three workspace roles: lead, member and viewer.',

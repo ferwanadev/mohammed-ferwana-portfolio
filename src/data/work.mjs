@@ -54,6 +54,7 @@ export const projects = [
     size: 'large',
     hue: -5,
     image: { src: '/images/projects/teamline.webp', width: 1600, height: 900 },
+    videos: { ar: { src: '/videos/teamline.mp4', poster: '/videos/teamline-poster.webp' } },
     detail: { src: '/images/projects/teamline-detail.webp', width: 1185, height: 440 },
     blank: '#f8f9fc',
     crops: [
