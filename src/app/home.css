@@ -1,0 +1,513 @@
+/* The home page below the stage: what a client can order, and how we start. */
+
+/* Four windows, each with a device standing on a desk. */
+.services {
+  background: var(--pale);
+  color: var(--wine);
+  overflow: hidden;
+}
+
+.services .wrap {
+  padding-block: 110px 80px;
+}
+
+.services h2 {
+  font-size: clamp(38px, 4.8vw, 72px);
+}
+
+.services ul {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  margin-block-start: 48px;
+}
+
+.services li {
+  position: relative;
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+  border-radius: 26px;
+  overflow: hidden;
+  color: var(--cream);
+  background: radial-gradient(75% 60% at 50% 74%, var(--glow, #b0245c), var(--back, #5d0c30) 62%, var(--deep, #3b051d));
+  isolation: isolate;
+}
+
+.services li:is(.w2, .w3) {
+  grid-column: span 5;
+}
+
+.services .w2 {
+  --glow: #ffd9bd;
+  --back: #f2ad86;
+  --deep: #dd8b62;
+  color: var(--wine);
+}
+
+.services .w3 {
+  --glow: #35806a;
+  --back: #0f4436;
+  --deep: #08281f;
+}
+
+.services .w4 {
+  --glow: #d98a4b;
+  --back: #6d3515;
+  --deep: #3f1a08;
+}
+
+.services .what {
+  position: relative;
+  z-index: 2;
+  padding: 34px 36px 0;
+}
+
+.services h3 {
+  font-size: clamp(28px, 2.7vw, 40px);
+}
+
+.services .what > p:last-child {
+  max-width: 25em;
+  margin-block-start: 8px;
+  font-size: 19px;
+}
+
+.services .time {
+  width: max-content;
+  max-width: 100%;
+  margin-block-end: 14px;
+  padding: 5px 16px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--cream);
+  color: var(--wine);
+}
+
+.services .act {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 16px 36px 22px;
+  font-size: 17px;
+  background: linear-gradient(transparent, rgba(20, 2, 10, 0.5) 45%);
+  color: var(--cream);
+}
+
+.services .act span a {
+  display: inline-block;
+  padding-block: 8px;
+  font-weight: 700;
+  text-underline-offset: 6px;
+}
+
+.services .ask {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding-inline: 24px;
+  border-radius: 99px;
+  background: var(--button);
+  color: var(--wine);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.services .ask:hover {
+  transform: scale(1.04);
+}
+
+.services .note {
+  padding-block-start: 26px;
+  font-size: 18px;
+}
+
+/* The desk each device stands on */
+.services .scene {
+  position: relative;
+  flex: 1;
+  min-height: 330px;
+  margin-block: 12px -34px;
+  perspective: 1400px;
+}
+
+.services :is(.w1, .w4) .scene {
+  min-height: 400px;
+}
+
+.services .scene::before {
+  content: "";
+  position: absolute;
+  inset: 72% -10% -30%;
+  background: linear-gradient(rgba(255, 236, 222, 0.2), rgba(0, 0, 0, 0.28));
+  border-block-start: 1px solid rgba(255, 236, 222, 0.35);
+}
+
+.d-laptop,
+.d-monitor {
+  --mid: 50%;
+  --turn: 9deg;
+  position: absolute;
+  bottom: 44px;
+  inset-inline-start: 50%;
+  width: min(74%, 540px);
+  transform: translateX(var(--mid)) rotateY(var(--turn));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[dir="ltr"] :is(.d-laptop, .d-monitor) {
+  --mid: -50%;
+  --turn: -9deg;
+}
+
+.d-laptop::after,
+.d-monitor::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -14% -26px;
+  height: 52px;
+  background: radial-gradient(50% 50%, rgba(0, 0, 0, 0.62), transparent);
+}
+
+.d-monitor::after {
+  inset-inline: 14%;
+}
+
+.d-lid {
+  position: relative;
+  padding: 2.1% 2.1% 2.6%;
+  border-radius: 16px 16px 4px 4px;
+  background: #0d0b0c;
+  box-shadow: 0 0 0 1.5px #8f8d90, 0 0 0 3px #2a282a;
+}
+
+.d-lid::before {
+  content: "";
+  position: absolute;
+  top: 0.9%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: #39424f;
+}
+
+.d-lid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(112deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.03) 34%, transparent 35%);
+}
+
+.d-lid img {
+  width: 100%;
+  aspect-ratio: 16 / 9.6;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 4px;
+}
+
+.d-deck {
+  position: relative;
+  height: 15px;
+  margin-inline: -8.5%;
+  border-radius: 3px 3px 14px 14px / 3px 3px 11px 11px;
+  background: linear-gradient(#f2f0f1, #b9b6b9 38%, #6f6c70);
+}
+
+.d-deck::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 43%;
+  width: 14%;
+  height: 5px;
+  border-radius: 0 0 8px 8px;
+  background: #8b888c;
+}
+
+.d-monitor {
+  width: min(84%, 430px);
+}
+
+.d-monitor .d-lid {
+  padding: 1.8%;
+  border-radius: 12px;
+}
+
+.d-neck {
+  width: 17%;
+  height: 44px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, #87848a, #e8e6e8 40%, #a9a6aa 70%, #77747a);
+}
+
+.d-foot {
+  width: 38%;
+  height: 9px;
+  margin: 0 auto;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(#f4f2f4, #98959a);
+}
+
+.d-phone {
+  --turn: 9deg;
+  position: absolute;
+  z-index: 2;
+  bottom: 30px;
+  inset-inline-end: 6%;
+  width: 24%;
+  max-width: 168px;
+  padding: 5px;
+  border-radius: 27px;
+  background: #0b0a0b;
+  box-shadow: 0 0 0 1.5px #b9b1ab, 0 0 0 4px #4b4542, 0 0 0 5px #cfc6bf, 0 14px 18px rgba(0, 0, 0, 0.45);
+  transform: rotateY(calc(var(--turn) * -1.5));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[dir="ltr"] .d-phone {
+  --turn: -9deg;
+}
+
+.d-phone::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 50%;
+  width: 30%;
+  height: 13px;
+  border-radius: 9px;
+  transform: translateX(-50%);
+  background: #000;
+}
+
+.d-phone img {
+  width: 100%;
+  aspect-ratio: 390 / 800;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 22px;
+}
+
+.services .w3 .d-phone {
+  bottom: 40px;
+  width: 27%;
+}
+
+.services .w3 .d-laptop {
+  width: 80%;
+}
+
+@media (hover: hover) {
+  .services li:hover :is(.d-laptop, .d-monitor) {
+    transform: translateX(var(--mid)) rotateY(0deg) translateY(-6px);
+  }
+
+  .services li:hover .d-phone {
+    transform: rotateY(0deg) translateY(-12px);
+  }
+}
+
+/* How we start: the promise holds its place while the four steps pass. */
+.start {
+  background: radial-gradient(70% 90% at 78% 40%, var(--wine-mid), var(--wine) 75%);
+}
+
+[dir="ltr"] .start {
+  background: radial-gradient(70% 90% at 22% 40%, var(--wine-mid), var(--wine) 75%);
+}
+
+.start .wrap {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 40px 80px;
+  align-items: start;
+  padding-block: 130px;
+}
+
+.start h2 {
+  position: sticky;
+  top: 120px;
+  font-size: clamp(46px, 6.4vw, 100px);
+  line-height: 1.2;
+}
+
+.start h2 span {
+  display: block;
+}
+
+.start ol {
+  counter-reset: step;
+}
+
+.start li {
+  display: grid;
+  grid-template-columns: 1.9em 1fr;
+  padding-block: 30px;
+  border-block-start: 2px solid rgba(255, 199, 166, 0.32);
+  counter-increment: step;
+}
+
+.start li:first-child {
+  border: 0;
+  padding-block-start: 12px;
+}
+
+.start li::before {
+  content: counter(step);
+  grid-row: span 2;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--button);
+}
+
+.start h3 {
+  font-size: clamp(27px, 2.8vw, 40px);
+}
+
+.start li p {
+  margin-block-start: 6px;
+  font-size: 21px;
+  color: #ffe3d3;
+}
+
+/* The WhatsApp button that follows the visitor. Hidden means out of reach too. */
+.follow.button {
+  position: fixed;
+  z-index: 15;
+  inset-inline-start: max(20px, calc(4.7vw + 16px));
+  bottom: 20px;
+  gap: 10px;
+  min-height: 54px;
+  padding-inline: 22px;
+  font-size: 18px;
+  translate: 0 140%;
+  visibility: hidden;
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0.35s,
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.follow.button.on {
+  translate: none;
+  visibility: visible;
+}
+
+.follow.button.dark {
+  background: var(--wine);
+  color: var(--cream);
+}
+
+.follow svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Room under the last links, so the button never sits on them. */
+body:has(.follow) .site-footer {
+  padding-block-end: 90px;
+}
+
+@media (max-width: 1080px) {
+  .services li,
+  .services li:is(.w2, .w3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .services .wrap {
+    padding: 70px 14px 50px;
+  }
+
+  .services :is(h2, .note) {
+    margin-inline: 10px;
+  }
+
+  .services ul {
+    margin-block-start: 30px;
+    gap: 16px;
+  }
+
+  .services li {
+    min-height: 0;
+    border-radius: 22px;
+  }
+
+  .services .what {
+    padding: 24px 22px 0;
+  }
+
+  .services .act {
+    padding: 14px 22px 20px;
+  }
+
+  .services li .scene {
+    min-height: 0;
+    height: 74vw;
+    max-height: 440px;
+    flex: none;
+  }
+
+  .start .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 76px;
+  }
+
+  .start h2 {
+    position: static;
+  }
+}
+
+/* Phones and tall windows: the button sits in the middle, and the stage makes room. */
+@media (max-aspect-ratio: 1/1), (max-width: 640px) {
+  .follow.button {
+    inset-inline: 0;
+    margin-inline: auto;
+    width: max-content;
+    bottom: 14px;
+    min-height: 50px;
+  }
+
+  .live .words:not(.hero) {
+    bottom: 84px;
+  }
+
+  .live .trio {
+    inset-block-end: 78px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .services .scene {
+      animation: stand-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+
+  @keyframes stand-up {
+    from {
+      translate: 0 70px;
+      opacity: 0.2;
+    }
+  }
+}

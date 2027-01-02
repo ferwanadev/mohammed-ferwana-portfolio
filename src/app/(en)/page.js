@@ -5,7 +5,7 @@ import CTASection from '@/components/home/CTASection';
 import { buildHomeStructuredData, serializeJsonLd } from '@/lib/structuredData';
 
 export const metadata = {
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', languages: { en: '/', ar: '/ar', 'x-default': '/' } },
 };
 
 export default function Home() {

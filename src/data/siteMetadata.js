@@ -13,6 +13,8 @@ export const siteMetadata = {
   tagline: 'Backend engineer. Node.js, Express, MongoDB.',
   description: 'Backend engineer in Gaza building multi-tenant REST APIs with guarded state machines, tenant isolation and tested business rules.',
   siteUrl: SITE_URL,
+  // Digits only, for wa.me links.
+  whatsapp: '972567551441',
   email: 'mohammedferwana2@gmail.com',
   location: 'Gaza, Palestine',
   social: {
